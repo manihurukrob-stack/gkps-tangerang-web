@@ -1947,6 +1947,192 @@
             cursor: not-allowed;
         }
 
+        /* ===== Pengingat WhatsApp & Kegiatan Terdekat ===== */
+        .wa-btn { display: inline-flex; align-items: center; gap: 6px; border: none; background: #25D366; color: white; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .wa-btn:hover { background: #1ebe5b; }
+        .wa-btn.small { padding: 5px 10px; font-size: 0.78rem; }
+        .cal-actions .wa-btn { background: #25D366; color: white; border: none; }
+        .wa-send { background: #25D366; color: white; }
+        .wa-send:hover { background: #1ebe5b; }
+        .wa-hint { font-size: 0.82rem; color: var(--text-light); margin-bottom: 10px; }
+        .wa-message { width: 100%; font-family: inherit; font-size: 0.88rem; line-height: 1.45; border: 1px solid #d1d5db; border-radius: 10px; padding: 12px; resize: vertical; background: #f0fdf4; }
+        .upcoming-box { margin: 10px 0 30px; }
+        .upcoming-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+        .upcoming-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .upcoming-list { display: flex; flex-direction: column; gap: 10px; }
+        .upcoming-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; background: white; border-radius: 12px; padding: 10px 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-left: 5px solid var(--ev, #64748b); }
+        .upcoming-item.soon { box-shadow: 0 0 0 2px var(--accent), 0 1px 4px rgba(0,0,0,0.07); }
+        .upcoming-date { text-align: center; line-height: 1.1; }
+        .upcoming-date .d { display: block; font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+        .upcoming-date .m { font-size: 0.72rem; color: var(--text-light); text-transform: uppercase; }
+        .upcoming-title { border: none; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer; font-size: 0.98rem; }
+        .upcoming-title:hover { text-decoration: underline; }
+        .upcoming-meta { font-size: 0.8rem; color: var(--text-light); margin-top: 3px; }
+        .upcoming-meta strong { color: var(--text); font-weight: 600; }
+        .upcoming-empty { background: white; border-radius: 12px; padding: 18px; color: var(--text-light); text-align: center; font-size: 0.9rem; }
+        @media (max-width: 768px) {
+            .upcoming-item { grid-template-columns: 52px 1fr; }
+            .upcoming-actions { grid-column: 2; }
+            .upcoming-date .d { font-size: 1.35rem; }
+        }
+
+        /* ===== Anggaran ===== */
+        .budget-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+        .budget-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .budget-toolbar select { padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; background: white; font-weight: 600; }
+        .budget-toolbar .btn { padding: 9px 14px; font-size: 0.85rem; }
+        .budget-note { font-size: 0.82rem; color: var(--text-light); margin: 6px 0 16px; }
+        .budget-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 10px; }
+        .budget-card { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 3px; }
+        .budget-card span { font-size: 0.8rem; color: var(--text-light); }
+        .budget-card strong { font-size: 1.3rem; color: var(--text); font-variant-numeric: tabular-nums; }
+        .budget-card small { font-size: 0.75rem; color: var(--text-light); }
+        .budget-card.cash { background: var(--primary); }
+        .budget-card.cash span, .budget-card.cash strong, .budget-card.cash small { color: white; }
+        .budget-section-title { margin: 22px 0 8px; font-size: 1.05rem; color: var(--primary); }
+        .budget-section-title small { font-weight: 400; color: var(--text-light); font-size: 0.8rem; }
+        .budget-table-wrap { overflow-x: auto; background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+        .budget-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .budget-table th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-light); padding: 10px 12px; border-bottom: 1px solid #e5e7eb; background: #f8fafc; }
+        .budget-table td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+        .budget-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .budget-table .no { width: 36px; color: var(--text-light); }
+        .budget-table .pct { width: 110px; text-align: right; white-space: nowrap; }
+        .budget-table .act { width: 74px; text-align: right; white-space: nowrap; }
+        .budget-table tfoot td { font-weight: 700; border-top: 2px solid #e5e7eb; background: #f8fafc; }
+        .budget-row { cursor: pointer; }
+        .budget-row:hover { background: #f8fafc; }
+        .budget-row.closing { cursor: default; font-style: italic; background: #fafafa; }
+        .budget-row .fa-chevron-right, .budget-row .fa-chevron-down { font-size: 0.7rem; color: var(--text-light); }
+        .budget-title { font-weight: 500; }
+        .budget-sub { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; font-style: normal; }
+        .budget-bar { height: 5px; background: #eef2f7; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+        .budget-bar span { display: block; height: 100%; background: var(--primary); }
+        .budget-bar span.over { background: #dc2626; }
+        .budget-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+        .budget-link { border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; border-radius: 999px; font-size: 0.72rem; padding: 1px 8px; cursor: pointer; }
+        .budget-icon { border: 1px solid #e5e7eb; background: white; border-radius: 6px; width: 28px; height: 28px; cursor: pointer; color: var(--text-light); font-size: 0.75rem; }
+        .budget-icon:hover { color: var(--primary); border-color: var(--primary); }
+        .budget-detail td { background: #f8fafc; padding-top: 0; }
+        .budget-tx-mini { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .budget-tx-mini td { padding: 5px 8px; border-bottom: 1px dashed #e5e7eb; }
+        .budget-table.ledger .in { color: #047857; }
+        .budget-table.ledger .out { color: #b91c1c; }
+        .budget-table.compact td { padding: 5px 10px; font-size: 0.82rem; }
+        .budget-empty { text-align: center; color: var(--text-light); padding: 36px 12px; background: white; border-radius: 12px; }
+        .budget-empty.small { padding: 18px; }
+        .budget-tx-hint { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 600; }
+        .budget-tx-hint.in { color: #047857; }
+        .budget-tx-hint.out { color: #b91c1c; }
+        .budget-check-list { max-height: 210px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+        .budget-check { display: flex; gap: 8px; align-items: baseline; font-size: 0.85rem; padding: 3px 0; font-weight: 400; }
+        .budget-check small { color: var(--text-light); margin-left: auto; }
+        .budget-link-group + .budget-link-group { margin-top: 6px; }
+        .budget-link-group strong { font-size: 0.78rem; color: var(--text-light); display: block; margin-top: 4px; }
+        .budget-warn { color: #b45309; font-size: 0.85rem; }
+        .budget-mini { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.9rem; padding: 4px 0; }
+        @media (max-width: 768px) {
+            .budget-table .pct { width: 70px; }
+            .budget-table td, .budget-table th { padding: 8px; }
+            .budget-card strong { font-size: 1.05rem; }
+            .budget-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .budget-card { padding: 10px 12px; }
+            .budget-table .no, .budget-table th.no { display: none; }
+            .budget-table { font-size: 0.8rem; }
+        }
+
+        /* ===== Kalender ===== */
+        .cal-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+        .cal-nav { display: flex; align-items: center; gap: 8px; }
+        .cal-title { margin: 0; min-width: 190px; text-align: center; font-size: 1.3rem; color: var(--primary); }
+        .cal-nav-btn, .cal-today-btn { border: 1px solid #d1d5db; background: white; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 0.9rem; }
+        .cal-nav-btn { font-size: 1.3rem; line-height: 1; padding: 4px 13px 7px; color: var(--primary); }
+        .cal-nav-btn:hover, .cal-today-btn:hover { background: #f3f4f6; }
+        .cal-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cal-chip { border: 1px solid #d1d5db; background: white; border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .cal-chip .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .cal-chip[aria-pressed="false"] { opacity: 0.45; }
+        .cal-month-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .cal-month-strip:empty { display: none; }
+        .cal-approx { border: 1.5px dashed var(--ev, #64748b); color: var(--text); background: white; border-radius: 8px; padding: 5px 10px; font-size: 0.82rem; cursor: pointer; text-align: left; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #e5e7eb; gap: 1px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+        .cal-head { background: #f8fafc; text-align: center; font-size: 0.8rem; font-weight: 600; padding: 6px 2px; color: var(--text-light); }
+        .cal-head.sun { color: #dc2626; }
+        .cal-cell { background: white; min-height: 96px; padding: 4px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .cal-cell.other { background: #fafafa; }
+        .cal-cell.other .cal-day { color: #cbd5e1; }
+        .cal-cell.today { box-shadow: inset 0 0 0 2px var(--accent); }
+        .cal-day { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+        .cal-cell.sun .cal-day { color: #dc2626; }
+        .cal-ev { display: block; width: 100%; border: none; text-align: left; background: var(--ev, #64748b); color: white; border-radius: 5px; padding: 2px 6px; font-size: 0.74rem; line-height: 1.3; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cal-ev:hover, .cal-approx:hover { filter: brightness(0.95); }
+        .cal-ev.cont { opacity: 0.75; }
+        .cal-ev.outline { background: white; color: var(--ev); box-shadow: inset 0 0 0 1.5px var(--ev); font-weight: 600; }
+        .cal-chip .dot.multi { background: conic-gradient(var(--cat-A) 0 25%, var(--cat-B) 0 50%, var(--cat-C) 0 75%, var(--cat-D) 0); }
+        .cal-chip .dot.ring { background: white; box-shadow: inset 0 0 0 2.5px var(--dc); }
+        .cal-more-count { font-size: 0.72rem; color: var(--text-light); border: none; background: none; text-align: left; padding: 0 4px; cursor: pointer; }
+        .cal-subtitle { margin: 22px 0 10px; font-size: 1.05rem; color: var(--primary); }
+        .cal-agenda { display: flex; flex-direction: column; gap: 8px; }
+        .cal-item { display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: center; background: white; border-radius: 10px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border-left: 5px solid var(--ev, #64748b); }
+        .cal-item .when { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+        .cal-item .when small { display: block; font-weight: 400; color: var(--text-light); }
+        .cal-item .what { min-width: 0; }
+        .cal-item .what button.title { border: none; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; text-align: left; }
+        .cal-item .what button.title:hover { text-decoration: underline; }
+        .cal-item .meta { font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+        .cal-type { display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 1px 7px; border-radius: 8px; color: white; background: var(--ev, #64748b); margin-right: 6px; vertical-align: 1px; }
+        .cal-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .cal-actions a, .cal-actions button { font-size: 0.78rem; border: 1px solid #d1d5db; border-radius: 6px; padding: 4px 8px; background: white; color: var(--text); text-decoration: none; cursor: pointer; white-space: nowrap; }
+        .cal-actions .cal-set { display: none; }
+        body.can-edit .cal-actions .cal-set { display: inline-block; }
+        .cal-hint { font-size: 0.82rem; color: var(--text-light); margin: 6px 0 10px; }
+        .cal-more { margin-top: 18px; background: #f8fafc; border-radius: 10px; padding: 10px 14px; }
+        .cal-more summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+        .cal-more[open] summary { margin-bottom: 10px; }
+        .cal-empty { color: var(--text-light); font-size: 0.9rem; padding: 10px 2px; }
+        @media (max-width: 768px) {
+            .cal-title { min-width: 0; font-size: 1.05rem; }
+            .cal-cell { min-height: 54px; padding: 3px 2px; }
+            .cal-ev { font-size: 0; height: 7px; padding: 0; border-radius: 4px; }
+            .cal-more-count { font-size: 0.65rem; padding: 0; }
+            .cal-item { grid-template-columns: 1fr; gap: 6px; }
+            .cal-actions { justify-content: flex-start; }
+        }
+
+        .history-filter {
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: white;
+            min-width: 170px;
+        }
+        .history-note { font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px; }
+        .history-list { display: flex; flex-direction: column; gap: 8px; }
+        .history-day { font-weight: 600; color: var(--primary); margin: 14px 0 4px; font-size: 0.9rem; }
+        .history-row {
+            display: grid;
+            grid-template-columns: 62px 1fr;
+            gap: 12px;
+            align-items: start;
+            background: white;
+            border-radius: 10px;
+            padding: 10px 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border-left: 4px solid #cbd5e1;
+        }
+        .history-row.add { border-left-color: #10B981; }
+        .history-row.edit { border-left-color: #3B82F6; }
+        .history-row.remove { border-left-color: #EF4444; }
+        .history-row.archive { border-left-color: #F59E0B; }
+        .history-time { font-size: 0.85rem; color: var(--text-light); padding-top: 2px; }
+        .history-main { font-size: 0.92rem; line-height: 1.45; }
+        .history-main .who { font-weight: 600; }
+        .history-main .what { color: var(--text); }
+        .history-main .fields { display: block; font-size: 0.8rem; color: var(--text-light); margin-top: 2px; }
+        .history-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 10px; background: #eef2ff; color: #3730a3; margin-right: 6px; }
+        .history-empty { text-align: center; color: var(--text-light); padding: 40px 10px; }
+
         .toast.warning {
             background: var(--warning);
         }
@@ -2681,10 +2867,13 @@
         <ul class="nav-menu">
             <li><button class="nav-btn active" onclick="showView('dashboard', event)"><i class="fas fa-home"></i> Dashboard</button></li>
             <li><button class="nav-btn" onclick="showView('programs', event)"><i class="fas fa-calendar-alt"></i> Program</button></li>
+            <li><button class="nav-btn" onclick="showView('calendar', event)"><i class="fas fa-calendar-days"></i> Kalender</button></li>
             <li><button class="nav-btn" onclick="showView('finance', event)"><i class="fas fa-coins"></i> Keuangan</button></li>
+            <li><button class="nav-btn" id="budgetNavBtn" style="display: none;" onclick="showView('budget', event)"><i class="fas fa-wallet"></i> Anggaran</button></li>
             <li><button class="nav-btn" onclick="showView('meetings', event)"><i class="fas fa-users"></i> Rapat & Notulen</button></li>
             <li><button class="nav-btn admin-only" id="kpiNavBtn" onclick="showView('kpi', event)"><i class="fas fa-chart-line"></i> KPI</button></li>
             <li><button class="nav-btn admin-only" id="archiveNavBtn" onclick="showView('archive', event)"><i class="fas fa-box-archive"></i> Arsip</button></li>
+            <li><button class="nav-btn admin-only" id="historyNavBtn" onclick="showView('history', event)"><i class="fas fa-clock-rotate-left"></i> Riwayat</button></li>
             <li><button class="nav-btn super-admin-only" id="usersNavBtn" onclick="showView('users', event)"><i class="fas fa-users-cog"></i> Users</button></li>
         </ul>
         <div class="search-bar" role="search">
@@ -2703,6 +2892,7 @@
             <button class="admin-btn" onclick="openUploadNotulenModal()"><i class="fas fa-upload"></i> Upload Notulen</button>
             <button class="admin-btn super-admin-only" onclick="openKpiSettingsModal()"><i class="fas fa-cog"></i> Atur KPI</button>
             <button class="admin-btn super-admin-only" onclick="openThemeModal()"><i class="fas fa-palette"></i> Atur Tema</button>
+            <button class="admin-btn super-admin-only" onclick="openFooterModal()"><i class="fas fa-signature"></i> Atur Footer</button>
             <button class="admin-btn logout" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Logout</button>
         </div>
 
@@ -2728,6 +2918,17 @@
                     <h3 id="avgKpiScore"><span class="skeleton skeleton-num"></span></h3>
                     <p>Rata-rata KPI</p>
                 </div>
+            </div>
+
+            <div class="upcoming-box">
+                <div class="upcoming-head">
+                    <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-bell"></i> Kegiatan Terdekat</h2>
+                    <div class="upcoming-head-actions">
+                        <button type="button" class="wa-btn" onclick="openWaDigest(30)"><i class="fab fa-whatsapp"></i> Kirim agenda 30 hari</button>
+                        <button type="button" class="cal-today-btn" onclick="showView('calendar')"><i class="fas fa-calendar-days"></i> Kalender</button>
+                    </div>
+                </div>
+                <div id="upcomingList" class="upcoming-list"><div class="upcoming-empty">Memuat…</div></div>
             </div>
 
             <h2 class="section-title" id="featuredTitle">Program Unggulan</h2>
@@ -2879,6 +3080,70 @@
             <div id="searchResultsList"></div>
         </div>
 
+        <div id="budget" class="view-section">
+            <div class="budget-head">
+                <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-wallet"></i> Anggaran (RAB)</h2>
+                <div class="budget-toolbar">
+                    <select id="budgetYearSelect" onchange="changeBudgetYear(this.value)" aria-label="Pilih tahun RAB"></select>
+                    <button type="button" class="btn btn-primary budget-edit-only" onclick="openBudgetTxModal()"><i class="fas fa-plus"></i> Catat transaksi</button>
+                    <button type="button" class="btn btn-secondary budget-edit-only" onclick="openBudgetLineModal(null, 'out')"><i class="fas fa-list"></i> Tambah baris</button>
+                    <button type="button" class="btn btn-secondary budget-edit-only" onclick="triggerBudgetImport()"><i class="fas fa-file-import"></i> Import RAB Excel</button>
+                    <button type="button" class="btn btn-secondary" onclick="downloadBudgetReport()"><i class="fas fa-file-excel"></i> Unduh laporan</button>
+                    <input type="file" id="budgetImportFile" accept=".xlsx,.xls" style="display: none;" onchange="handleBudgetImportFile(this)">
+                </div>
+            </div>
+            <p class="budget-note"><i class="fas fa-lock"></i> Hanya terlihat oleh pengurus yang login. Realisasi dihitung dari transaksi yang dicatat; klik sebuah baris untuk melihat transaksinya.</p>
+            <div id="budgetContent"></div>
+        </div>
+
+        <div id="calendar" class="view-section">
+            <h2 class="section-title"><i class="fas fa-calendar-days"></i> Kalender Kegiatan</h2>
+            <div class="cal-toolbar">
+                <div class="cal-nav">
+                    <button type="button" class="cal-nav-btn" onclick="calendarShift(-1)" aria-label="Bulan sebelumnya">&#8249;</button>
+                    <h3 id="calTitle" class="cal-title" aria-live="polite"></h3>
+                    <button type="button" class="cal-nav-btn" onclick="calendarShift(1)" aria-label="Bulan berikutnya">&#8250;</button>
+                    <button type="button" class="cal-today-btn" onclick="calendarToday()">Hari ini</button>
+                </div>
+                <div class="cal-filters" id="calFilters"></div>
+            </div>
+            <div id="calMonthStrip" class="cal-month-strip"></div>
+            <div class="cal-grid" id="calGrid" role="grid" aria-label="Kalender bulan ini"></div>
+            <h3 class="cal-subtitle" id="calAgendaTitle"></h3>
+            <div id="calAgenda" class="cal-agenda"></div>
+            <details class="cal-more" id="calRecurringBox">
+                <summary id="calRecurringTitle"></summary>
+                <div id="calRecurring" class="cal-agenda"></div>
+            </details>
+            <details class="cal-more" id="calUndatedBox">
+                <summary id="calUndatedTitle"></summary>
+                <p class="cal-hint admin-only-text">Tanggal kegiatan dibaca otomatis dari kolom tanggal/pelaksanaan. Untuk kegiatan di bawah ini belum ada tanggal yang bisa dibaca; Admin/Editor dapat mengaturnya lewat tombol <strong>Atur tanggal</strong>.</p>
+                <div id="calUndated" class="cal-agenda"></div>
+            </details>
+        </div>
+
+        <div id="history" class="view-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-clock-rotate-left"></i> Riwayat Perubahan</h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <select id="historyTypeFilter" onchange="renderHistory()" class="history-filter" aria-label="Saring jenis data">
+                        <option value="">Semua jenis</option>
+                        <option value="Program">Program</option>
+                        <option value="Keuangan">Keuangan</option>
+                        <option value="Rapat">Rapat</option>
+                        <option value="Notulen">Notulen</option>
+                        <option value="Arsip">Arsip</option>
+                        <option value="Pengaturan">Pengaturan</option>
+                        <option value="Anggaran">Anggaran</option>
+                        <option value="Akun">Akun</option>
+                    </select>
+                    <input type="search" id="historySearch" oninput="renderHistory()" class="history-filter" placeholder="Cari judul atau nama pengurus…" aria-label="Cari di riwayat">
+                </div>
+            </div>
+            <p class="history-note">Mencatat siapa menambah, mengubah, mengarsipkan, atau menghapus data, beserta waktunya. Menampilkan 300 catatan terakhir.</p>
+            <div id="historyList" class="history-list"></div>
+        </div>
+
         <div id="users" class="view-section">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
                 <h2 class="section-title" style="margin-bottom: 0;"><i class="fas fa-users-cog"></i> Manajemen User</h2>
@@ -2930,6 +3195,10 @@
                 <div class="modal-row" id="viewRowMethod">
                     <h4><i class="fas fa-cogs"></i> Metode/Pelaksana</h4>
                     <p id="viewModalMethod">-</p>
+                </div>
+                <div class="modal-row" id="viewRowBudget" style="display: none;">
+                    <h4><i class="fas fa-wallet"></i> Anggaran</h4>
+                    <div id="viewModalBudget"></div>
                 </div>
                 <div class="modal-row" id="viewRowRelated" style="display: none;">
                     <h4><i class="fas fa-link"></i> <span id="viewModalRelatedLabel">Terkait</span></h4>
@@ -3386,6 +3655,188 @@
         </div>
     </div>
 
+    <div class="modal" id="waModal">
+        <div class="modal-content" style="max-width: 540px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeWaModal()">&times;</span>
+                <h2><i class="fab fa-whatsapp"></i> <span id="waModalTitle">Pengingat WhatsApp</span></h2>
+            </div>
+            <div class="modal-body">
+                <p class="wa-hint">Pesan bisa diubah dulu. <strong>Buka WhatsApp</strong> akan meminta Anda memilih grup atau kontak tujuan. Di komputer, <strong>Salin pesan</strong> lalu tempel di grup juga bisa.</p>
+                <textarea id="waMessage" class="wa-message" rows="12" aria-label="Isi pesan WhatsApp"></textarea>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeWaModal()">Batal</button>
+                    <button type="button" class="btn btn-secondary" onclick="copyWaMessage()"><i class="fas fa-copy"></i> Salin pesan</button>
+                    <button type="button" class="btn wa-send" onclick="sendWaMessage()"><i class="fab fa-whatsapp"></i> Buka WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="budgetTxModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeBudgetTxModal()">&times;</span>
+                <h2><i class="fas fa-receipt"></i> <span id="budgetTxTitle">Catat Transaksi</span></h2>
+            </div>
+            <div class="modal-body">
+                <form id="budgetTxForm" onsubmit="saveBudgetTx(event)">
+                    <input type="hidden" id="budgetTxId">
+                    <div class="form-group">
+                        <label for="budgetTxLine">Baris RAB</label>
+                        <select id="budgetTxLine" required onchange="updateBudgetTxHint()"></select>
+                        <small id="budgetTxHint" class="budget-tx-hint"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetTxDate">Tanggal</label>
+                        <input type="date" id="budgetTxDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetTxAmount">Jumlah (Rp)</label>
+                        <input type="text" id="budgetTxAmount" inputmode="numeric" placeholder="mis. 1.500.000" required oninput="formatAmountInput(this)" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetTxNote">Keterangan</label>
+                        <input type="text" id="budgetTxNote" maxlength="200" placeholder="mis. Setoran hasil Pesta SM GKPS Tangerang">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-danger" id="budgetTxDelete" onclick="deleteBudgetTx()">Hapus</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeBudgetTxModal()">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="budgetLineModal">
+        <div class="modal-content" style="max-width: 560px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeBudgetLineModal()">&times;</span>
+                <h2><i class="fas fa-list"></i> <span id="budgetLineModalTitle">Baris RAB</span></h2>
+            </div>
+            <div class="modal-body">
+                <form id="budgetLineForm" onsubmit="saveBudgetLine(event)">
+                    <input type="hidden" id="budgetLineId">
+                    <div class="form-group">
+                        <label for="budgetLineSection">Bagian</label>
+                        <select id="budgetLineSection" onchange="toggleBudgetLineMode()">
+                            <option value="in">A. Penerimaan</option>
+                            <option value="out">B. Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetLineTitle">Keterangan</label>
+                        <input type="text" id="budgetLineTitle" maxlength="150" required>
+                    </div>
+                    <div class="form-group" id="budgetLineModeRow">
+                        <label for="budgetLineMode">Cara menentukan rencana</label>
+                        <select id="budgetLineMode" onchange="toggleBudgetLineMode()">
+                            <option value="fixed">Jumlah tetap</option>
+                            <option value="percent">Persentase dari penerimaan (mis. 10% ke Pusat)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="budgetLinePlanRow">
+                        <label for="budgetLinePlan">Rencana (Rp)</label>
+                        <input type="text" id="budgetLinePlan" inputmode="numeric" oninput="formatAmountInput(this)" autocomplete="off" placeholder="0">
+                    </div>
+                    <div class="form-group" id="budgetLinePctRow" style="display: none;">
+                        <label for="budgetLinePct">Persentase (%)</label>
+                        <input type="number" id="budgetLinePct" min="0.1" max="100" step="0.1">
+                        <div class="budget-check-list" id="budgetLinePctOf"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tautkan ke kegiatan (opsional)</label>
+                        <div class="budget-check-list" id="budgetLineLinks"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-danger" id="budgetLineDelete" onclick="deleteBudgetLine()">Hapus baris</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeBudgetLineModal()">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="budgetImportModal">
+        <div class="modal-content" style="max-width: 640px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeBudgetImportModal()">&times;</span>
+                <h2><i class="fas fa-file-import"></i> Import RAB dari Excel</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="budgetImportYear">Tahun RAB</label>
+                    <input type="text" id="budgetImportYear" inputmode="numeric" maxlength="4">
+                </div>
+                <div id="budgetImportPreview"></div>
+                <p id="budgetImportWarn" class="budget-warn"></p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeBudgetImportModal()">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="commitBudgetImport()">Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="calDateModal">
+        <div class="modal-content" style="max-width: 460px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeCalDateModal()">&times;</span>
+                <h2><i class="fas fa-calendar-check"></i> Atur Tanggal di Kalender</h2>
+            </div>
+            <div class="modal-body">
+                <p id="calDateItemTitle" style="font-weight: 600; margin-bottom: 6px;"></p>
+                <p id="calDateItemText" style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;"></p>
+                <form id="calDateForm" onsubmit="saveCalDate(event)">
+                    <input type="hidden" id="calDateType">
+                    <input type="hidden" id="calDateId">
+                    <div class="form-group">
+                        <label for="calDateStart">Tanggal mulai</label>
+                        <input type="date" id="calDateStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calDateEnd">Tanggal selesai (kosongkan bila hanya 1 hari)</label>
+                        <input type="date" id="calDateEnd">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="calDateClearBtn" onclick="clearCalDate()">Pakai tanggal dari teks</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeCalDateModal()">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="footerModal">
+        <div class="modal-content" style="max-width: 520px;">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeFooterModal()">&times;</span>
+                <h2><i class="fas fa-signature"></i> Atur Footer</h2>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;">Teks di bagian bawah halaman, di atas tanda tangan pengurus. Biasanya disesuaikan dengan tanggal penetapan Program Kerja.</p>
+                <form id="footerForm" onsubmit="saveFooter(event)">
+                    <div class="form-group">
+                        <label for="footerPeriodeInput">Periode Kepengurusan</label>
+                        <input type="text" id="footerPeriodeInput" maxlength="80" placeholder="Periode 2025-2030" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="footerTanggalInput">Tempat &amp; Tanggal</label>
+                        <input type="text" id="footerTanggalInput" maxlength="80" placeholder="Tangerang, 29 November 2026" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetFooterInputs()">Kembalikan Bawaan</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeFooterModal()">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan Footer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="modal" id="themeModal">
         <div class="modal-content" style="max-width: 760px;">
             <div class="modal-header">
@@ -3467,8 +3918,8 @@
 
     <footer class="footer">
         <p><strong>Pengurus Seksi Sekolah Minggu GKPS Resort Tangerang</strong></p>
-        <p>Periode 2025-2030</p>
-        <p>Tangerang, 11 Januari 2026</p>
+        <p id="footerPeriode">Periode 2025-2030</p>
+        <p id="footerTanggal">Tangerang, 29 November 2026</p>
         
         <div class="footer-signature">
             <div class="signature-box" onclick="handleSignatureClick()">
@@ -3751,6 +4202,8 @@
         let kpiSettings = {};
         let rolesData = {};       // daftar akun & hak akses (gsm_roles), hanya dimuat untuk Super Admin
         let archiveData = [];
+        const DEFAULT_FOOTER = { periode: 'Periode 2025-2030', tanggal: 'Tangerang, 29 November 2026' };
+        let footerSettings = null; // { periode, tanggal } — disimpan di Firebase; null = pakai bawaan
         let periodYear = null;   // Tahun periode data aktif, mis. "2027" (disimpan di Firebase)
         let dataLoaded = false;  // true setelah data pertama dari Firebase diterima
         let loadError = null;    // pesan bila koneksi ke Firebase gagal
@@ -3865,6 +4318,7 @@
         }
 
         function renderUI() {
+            renderFooter();
             if (!dataLoaded) {
                 renderLoadingState();
                 return;
@@ -3872,6 +4326,8 @@
             updatePeriodLabels();
             updateStats();
             renderFeaturedPrograms();
+            renderUpcoming();
+            if (document.getElementById('calendar') && document.getElementById('calendar').classList.contains('active')) renderCalendar();
             
             const activeFilterBtn = document.querySelector('.filter-btn.active');
             let currentCat = 'all';
@@ -3932,6 +4388,7 @@
             // Dengarkan pembaruan dari Firebase Realtime Database secara realtime
             db.ref('gsm_data_2026').on('value', (snapshot) => {
                 const data = snapshot.val();
+                serverBase = data ? JSON.parse(JSON.stringify(data)) : null;   // patokan untuk simpan per item
                 clearTimeout(slowTimer);
                 dataLoaded = true;
                 loadError = null;
@@ -3954,6 +4411,7 @@
                     archiveData = data.archive ? normalizeArray(data.archive) : [];
                     periodYear = data.periodYear ? String(data.periodYear) : null;
                     themeSettings = sanitizeTheme(data.theme);
+                    footerSettings = sanitizeFooter(data.footer);
                 }
                 
                 checkUserSession();
@@ -3982,6 +4440,7 @@
             archiveData = [];
             periodYear = null;
             themeSettings = null;
+            footerSettings = null;
         }
 
         // FUNGSI INI TELAH DIMODIFIKASI UNTUK MENANGKAP ERROR FIREBASE
@@ -3992,8 +4451,30 @@
                 showToast('Data belum selesai dimuat. Tunggu sebentar lalu coba lagi.', 'error');
                 return false;
             }
-            // Push to Firebase Realtime Database secara asinkron
-            db.ref('gsm_data_2026').set({
+            const local = currentDataSnapshot();
+            if (!serverBase || !serverBase.initialized) {
+                // Database masih kosong/versi lama: tulis utuh sekali, sesudahnya per item
+                db.ref('gsm_data_2026').set(local).catch(reportSaveError);
+            } else {
+                savePerItem(local, serverBase);
+            }
+
+            // Optimistic UI update (memperbarui tampilan seolah-olah sudah tersimpan sukses)
+            updateStats();
+            updateStorageWarning();
+            return true;
+        }
+
+        // ==================== SIMPAN PER ITEM ====================
+        // Yang dikirim ke server hanya item yang benar-benar berubah, digabung dengan data
+        // terbaru di server (transaksi). Dua pengurus yang menyimpan hampir bersamaan
+        // tidak saling menimpa; notulen (PDF) juga tidak diunggah ulang setiap kali menyimpan.
+        let serverBase = null;
+        const ITEM_COLLECTIONS = ['programs', 'finance', 'meetings', 'notulen', 'archive'];
+        const PLAIN_KEYS = ['kpiSettings', 'periodYear', 'theme', 'footer'];
+
+        function currentDataSnapshot() {
+            return JSON.parse(JSON.stringify({
                 programs: programsData,
                 finance: financeData,
                 meetings: meetingsData,
@@ -4002,17 +4483,338 @@
                 archive: archiveData,
                 periodYear: periodYear || null,
                 theme: themeSettings || null,
+                footer: footerSettings || null,
                 initialized: true
-            }).catch((error) => {
-                // MENGANGKAP ERROR ASINKRON DARI FIREBASE (Misal: Permission Denied, Kuota Habis, dll)
-                console.error("Save failed", error);
-                showToast('Gagal menyimpan data ke server: ' + error.message, 'error');
-            });
+            }));
+        }
 
-            // Optimistic UI update (memperbarui tampilan seolah-olah sudah tersimpan sukses)
-            updateStats();
-            updateStorageWarning();
+        // Bandingkan isi tanpa peduli urutan kunci (server mengurutkan kunci secara abjad)
+        function canon(v) {
+            if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+            if (v && typeof v === 'object') return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined && v[k] !== null).map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+            return JSON.stringify(v === undefined ? null : v);
+        }
+
+        function reportSaveError(error) {
+            console.error('Save failed', error);
+            showToast('Gagal menyimpan data ke server: ' + (error && error.message ? error.message : error), 'error');
+        }
+
+        function itemKey(item) {
+            return item && item.id !== undefined && item.id !== null ? String(item.id) : null;
+        }
+
+        // Daftar dengan id lengkap dan unik bisa disimpan per item; selain itu disimpan utuh
+        function hasUsableIds(list) {
+            const seen = new Set();
+            for (const it of list) {
+                const k = itemKey(it);
+                if (k === null || seen.has(k)) return false;
+                seen.add(k);
+            }
             return true;
+        }
+
+        function diffItems(baseList, localList) {
+            const baseMap = new Map(baseList.map(it => [itemKey(it), it]));
+            const localMap = new Map(localList.map(it => [itemKey(it), it]));
+            const added = [], changed = [], removed = [];
+            localList.forEach(it => {
+                const k = itemKey(it);
+                if (!baseMap.has(k)) added.push(it);
+                else if (canon(baseMap.get(k)) !== canon(it)) changed.push({ before: baseMap.get(k), after: it });
+            });
+            baseList.forEach(it => { if (!localMap.has(itemKey(it))) removed.push(itemKey(it)); });
+            return { added, changed, removed, empty: !added.length && !changed.length && !removed.length };
+        }
+
+        // Terapkan perubahan kita di atas data terbaru server (dipanggil ulang oleh Firebase bila server berubah)
+        function applyItemDiff(serverList, diff, localOrder, notes) {
+            const list = serverList.slice();
+            const pos = k => list.findIndex(x => itemKey(x) === k);
+            diff.removed.forEach(k => { const i = pos(k); if (i !== -1) list.splice(i, 1); });
+            diff.changed.forEach(({ before, after }) => {
+                const k = itemKey(after), i = pos(k);
+                if (i === -1) { list.push(after); return; }   // dihapus orang lain → kita ubah, jadi dipertahankan
+                if (canon(list[i]) !== canon(before)) notes.conflicts.push(after.title || after.fileName || k);
+                list[i] = after;
+            });
+            diff.added.forEach(it => {
+                if (pos(itemKey(it)) !== -1) return;
+                // sisipkan setelah item yang mendahuluinya di layar kita, agar urutan tetap wajar
+                const li = localOrder.indexOf(itemKey(it));
+                let at = list.length;
+                for (let j = li - 1; j >= 0; j--) {
+                    const p = pos(localOrder[j]);
+                    if (p !== -1) { at = p + 1; break; }
+                }
+                list.splice(at, 0, it);
+            });
+            return list;
+        }
+
+        function savePerItem(local, base) {
+            const notes = { conflicts: [] };
+            const writes = [];
+            const diffs = {};   // untuk riwayat perubahan
+            ITEM_COLLECTIONS.forEach(key => {
+                const baseList = base[key] ? normalizeArray(base[key]) : [];
+                const localList = local[key] || [];
+                if (canon(baseList) === canon(localList)) return;
+                if (!hasUsableIds(baseList) || !hasUsableIds(localList)) {
+                    diffs[key] = { whole: true };
+                    writes.push(db.ref('gsm_data_2026/' + key).set(localList));
+                    return;
+                }
+                const diff = diffItems(baseList, localList);
+                diffs[key] = { diff, baseList };
+                if (diff.empty) {
+                    // hanya urutan yang berubah
+                    writes.push(db.ref('gsm_data_2026/' + key).set(localList));
+                    return;
+                }
+                const localOrder = localList.map(itemKey);
+                let attempt = { conflicts: [] };
+                writes.push(db.ref('gsm_data_2026/' + key).transaction(current => {
+                    attempt = { conflicts: [] };   // Firebase bisa memanggil ulang; catat dari percobaan terakhir saja
+                    const serverList = current ? normalizeArray(current) : [];
+                    return applyItemDiff(serverList, diff, localOrder, attempt);
+                }).then(result => {
+                    if (result && result.committed === false) throw new Error('Penyimpanan dibatalkan server');
+                    notes.conflicts.push(...attempt.conflicts);
+                }));
+            });
+            const plain = {};
+            PLAIN_KEYS.forEach(key => {
+                const b = base[key] === undefined ? null : base[key];
+                if (canon(b) !== canon(local[key])) plain[key] = local[key];
+            });
+            // Kunci lama yang tidak dipakai lagi (mis. "users" berisi password lama) ikut dibersihkan
+            Object.keys(base).forEach(key => {
+                if (!ITEM_COLLECTIONS.includes(key) && !PLAIN_KEYS.includes(key) && key !== 'initialized') plain[key] = null;
+            });
+            if (Object.keys(plain).length) writes.push(db.ref('gsm_data_2026').update(plain));
+            if (!writes.length) return;
+            const logEntries = logOverride ? [logOverride] : buildLogEntries(diffs, plain);
+            logOverride = null;
+            Promise.all(writes).then(() => {
+                writeLog(logEntries);
+                if (notes.conflicts.length) {
+                    showToast('Perhatian: "' + notes.conflicts.slice(0, 2).join('", "') + '" baru saja juga diubah pengurus lain. Versi Anda yang tersimpan.', 'warning');
+                }
+            }).catch(reportSaveError);
+        }
+
+        // ==================== RIWAYAT PERUBAHAN ====================
+        const LOG_TYPE = { programs: 'Program', finance: 'Keuangan', meetings: 'Rapat', notulen: 'Notulen', archive: 'Arsip' };
+        const ARCHIVE_TYPE_TO_KEY = { program: 'programs', finance: 'finance', meeting: 'meetings' };
+        const FIELD_LABEL = {
+            title: 'judul', category: 'kategori', date: 'tanggal', location: 'lokasi', method: 'metode',
+            execution: 'pelaksanaan', outcome: 'outcome', impact: 'dampak', kpi: 'KPI', description: 'keterangan',
+            status: 'status', fileName: 'file', fileSize: 'file', fileType: 'file', fileStored: 'file', fileData: 'file',
+            meetingId: 'rapat terkait', label: 'kelompok', item: 'isi',
+            calStart: 'tanggal kalender', calEnd: 'tanggal kalender'
+        };
+        const PLAIN_LABEL = { kpiSettings: 'Target KPI diubah', periodYear: 'Tahun periode diubah', theme: 'Tema tampilan diubah', footer: 'Footer diubah' };
+        const LOG_MAX_DETAIL = 15;   // lebih dari ini dalam sekali simpan → diringkas
+        let historyRef = null;
+        let historyData = [];
+        let historyLoading = false;
+
+        function itemLabel(it) {
+            if (!it) return '(tanpa judul)';
+            const t = it.title || it.fileName || (it.item && (it.item.title || it.item.fileName));
+            return String(t || '(tanpa judul)').slice(0, 120);
+        }
+
+        function changedFields(before, after) {
+            const keys = new Set([...Object.keys(before || {}), ...Object.keys(after || {})]);
+            const out = [];
+            keys.forEach(k => {
+                if (k === 'updatedAt' || k === 'createdAt' || k === 'id') return;
+                if (canon(before ? before[k] : null) === canon(after ? after[k] : null)) return;
+                const lbl = FIELD_LABEL[k] || k;
+                if (!out.includes(lbl)) out.push(lbl);
+            });
+            return out;
+        }
+
+        function buildLogEntries(diffs, plain) {
+            const entries = [];
+            const add = (type, action, title, fields) => entries.push({ type, action, title, fields: fields && fields.length ? fields.join(', ') : null });
+            const arch = diffs.archive && diffs.archive.diff;
+            const archAdded = new Map(), archRemoved = new Map();
+            if (arch) {
+                arch.added.forEach(e => { if (e && e.item) archAdded.set(ARCHIVE_TYPE_TO_KEY[e.type] + ':' + itemKey(e.item), e); });
+                const baseArch = new Map(diffs.archive.baseList.map(e => [itemKey(e), e]));
+                arch.removed.forEach(k => { const e = baseArch.get(k); if (e && e.item) archRemoved.set(ARCHIVE_TYPE_TO_KEY[e.type] + ':' + itemKey(e.item), e); });
+            }
+            const usedArchAdd = new Set(), usedArchRemove = new Set();
+            ['programs', 'finance', 'meetings', 'notulen'].forEach(key => {
+                const d = diffs[key];
+                if (!d) return;
+                const type = LOG_TYPE[key];
+                if (d.whole) { add(type, 'ubah', 'Daftar ' + type.toLowerCase() + ' disimpan ulang'); return; }
+                const baseMap = new Map(d.baseList.map(it => [itemKey(it), it]));
+                d.diff.removed.forEach(k => {
+                    const tag = key + ':' + k;
+                    if (archAdded.has(tag)) { usedArchAdd.add(tag); add(type, 'arsip', itemLabel(baseMap.get(k))); }
+                    else add(type, 'hapus', itemLabel(baseMap.get(k)));
+                });
+                d.diff.added.forEach(it => {
+                    const tag = key + ':' + itemKey(it);
+                    const restored = archRemoved.has(tag) || [...archRemoved.values()].some(e => ARCHIVE_TYPE_TO_KEY[e.type] === key && itemLabel(e.item) === itemLabel(it) && !usedArchRemove.has(e.id));
+                    if (restored) {
+                        const e = archRemoved.get(tag) || [...archRemoved.values()].find(x => ARCHIVE_TYPE_TO_KEY[x.type] === key && itemLabel(x.item) === itemLabel(it) && !usedArchRemove.has(x.id));
+                        if (e) usedArchRemove.add(e.id);
+                        add(type, 'pulihkan', itemLabel(it));
+                    } else add(type, 'tambah', itemLabel(it));
+                });
+                d.diff.changed.forEach(({ before, after }) => add(type, 'ubah', itemLabel(after), changedFields(before, after)));
+            });
+            if (arch) {
+                archAdded.forEach((e, tag) => { if (!usedArchAdd.has(tag)) add('Arsip', 'tambah', itemLabel(e.item)); });
+                const baseArch = new Map(diffs.archive.baseList.map(e => [itemKey(e), e]));
+                arch.removed.forEach(k => { const e = baseArch.get(k); if (e && !usedArchRemove.has(e.id)) add('Arsip', 'hapus', itemLabel(e.item)); });
+                arch.changed.forEach(({ before, after }) => add('Arsip', 'ubah', itemLabel(after), changedFields(before, after)));
+            } else if (diffs.archive && diffs.archive.whole) add('Arsip', 'ubah', 'Daftar arsip disimpan ulang');
+            Object.keys(plain).forEach(k => { if (PLAIN_LABEL[k]) add('Pengaturan', 'ubah', PLAIN_LABEL[k] + (k === 'periodYear' && plain[k] ? ' ke ' + plain[k] : '')); });
+
+            // Banyak perubahan sekaligus (import, arsip massal) → satu baris ringkasan per jenis & aksi
+            if (entries.length <= LOG_MAX_DETAIL) return entries;
+            const groups = new Map();
+            entries.forEach(e => {
+                const k = e.type + '|' + e.action;
+                if (!groups.has(k)) groups.set(k, { type: e.type, action: e.action, titles: [] });
+                groups.get(k).titles.push(e.title);
+            });
+            return [...groups.values()].map(g => ({
+                type: g.type, action: g.action, count: g.titles.length,
+                title: g.titles.length === 1 ? g.titles[0] : `${g.titles.length} item: ${g.titles.slice(0, 3).join(', ')}${g.titles.length > 3 ? ', …' : ''}`,
+                fields: null
+            }));
+        }
+
+        let logSeq = 0;
+        let logOverride = null;   // satu catatan pengganti untuk penyimpanan berikutnya (mis. pemindahan file)
+        function writeLog(entries) {
+            try {
+                if (!entries || !entries.length || !authUser) return;
+                const who = currentUserName();
+                const sv = firebase.database && firebase.database.ServerValue;
+                const updates = {};
+                entries.forEach(e => {
+                    logSeq = (logSeq + 1) % 1000;
+                    const key = 'l' + Date.now() + String(logSeq).padStart(3, '0') + Math.random().toString(36).slice(2, 6);
+                    const rec = { at: sv ? sv.TIMESTAMP : Date.now(), uid: authUser.uid, by: who, type: e.type, action: e.action, title: e.title };
+                    if (e.fields) rec.fields = e.fields;
+                    if (e.count) rec.count = e.count;
+                    updates[key] = rec;
+                });
+                Promise.resolve(db.ref('gsm_log').update(updates)).catch(err => console.warn('Riwayat tidak tersimpan:', err && err.message));
+            } catch (err) {
+                console.warn('Riwayat tidak tersimpan:', err && err.message);
+            }
+        }
+
+        function logEvent(type, action, title, fields) {
+            writeLog([{ type, action, title, fields: fields || null }]);
+        }
+
+        function startHistoryListener() {
+            if (historyRef || !isAdmin) { renderHistory(); return; }
+            historyLoading = true;
+            renderHistory();
+            historyRef = db.ref('gsm_log').orderByChild('at').limitToLast(300);
+            historyRef.on('value', snap => {
+                const val = snap.val() || {};
+                historyData = Object.keys(val).map(k => ({ key: k, ...val[k] })).sort((a, b) => (b.at || 0) - (a.at || 0));
+                historyLoading = false;
+                renderHistory();
+            }, err => {
+                historyLoading = false;
+                historyRef = null;
+                const box = document.getElementById('historyList');
+                if (box) box.innerHTML = `<div class="history-empty">Riwayat belum bisa dibuka (${escapeHtml(err && err.message || 'akses ditolak')}).</div>`;
+            });
+        }
+
+        function stopHistoryListener() {
+            if (historyRef) { historyRef.off(); historyRef = null; }
+            historyData = [];
+        }
+
+        const ACTION_TEXT = { tambah: 'menambah', ubah: 'mengubah', hapus: 'menghapus', arsip: 'mengarsipkan', pulihkan: 'memulihkan', buat: 'membuat', cabut: 'mencabut' };
+        const ACTION_CLASS = { tambah: 'add', buat: 'add', pulihkan: 'add', ubah: 'edit', hapus: 'remove', cabut: 'remove', arsip: 'archive' };
+
+        function renderHistory() {
+            const box = document.getElementById('historyList');
+            if (!box) return;
+            if (historyLoading) { box.innerHTML = '<div class="history-empty">Memuat riwayat…</div>'; return; }
+            const type = (document.getElementById('historyTypeFilter') || {}).value || '';
+            const q = ((document.getElementById('historySearch') || {}).value || '').trim().toLowerCase();
+            const rows = historyData.filter(h => (!type || h.type === type) && (!q || [h.title, h.by, h.fields].join(' ').toLowerCase().includes(q)));
+            if (!rows.length) {
+                box.innerHTML = `<div class="history-empty">${historyData.length ? 'Tidak ada catatan yang cocok.' : 'Belum ada catatan. Perubahan yang disimpan mulai sekarang akan tercatat di sini.'}</div>`;
+                return;
+            }
+            let lastDay = '';
+            box.innerHTML = rows.map(h => {
+                const d = h.at ? new Date(h.at) : null;
+                const day = d ? d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'Waktu tidak diketahui';
+                const time = d ? d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '';
+                const head = day !== lastDay ? `<div class="history-day">${escapeHtml(day)}</div>` : '';
+                lastDay = day;
+                const what = h.type === 'Pengaturan'
+                    ? escapeHtml(h.title || '')
+                    : `${ACTION_TEXT[h.action] || escapeHtml(h.action || '')} ${h.count ? '' : (h.type || '').toLowerCase() + ' '}<strong>${escapeHtml(h.title || '')}</strong>`;
+                return `${head}<div class="history-row ${ACTION_CLASS[h.action] || ''}">
+                    <div class="history-time">${escapeHtml(time)}</div>
+                    <div class="history-main"><span class="history-tag">${escapeHtml(h.type || '')}</span><span class="who">${escapeHtml(h.by || '?')}</span> <span class="what">${what}</span>${h.fields ? `<span class="fields">Bagian yang diubah: ${escapeHtml(h.fields)}</span>` : ''}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // ==================== FILE NOTULEN (disimpan terpisah, diunduh saat dibutuhkan) ====================
+        // PDF tidak lagi ikut dimuat setiap halaman dibuka. Isinya ada di gsm_files/<id notulen>.
+        function fileRef(id) { return db.ref('gsm_files/' + id); }
+
+        async function storeNotulenFile(id, dataUrl, meta) {
+            await fileRef(id).set({ data: dataUrl, name: meta.name || '', type: meta.type || '', size: meta.size || 0, savedAt: new Date().toISOString() });
+        }
+
+        async function loadNotulenFile(n) {
+            if (n.fileData) return n.fileData;   // data lama yang belum dipindah
+            const snap = await fileRef(n.id).once('value');
+            const v = snap.val();
+            return v && v.data ? v.data : null;
+        }
+
+        let fileMigrationRunning = false;
+        // Sekali jalan saat Super Admin login: pindahkan PDF lama dari data utama ke gsm_files
+        async function migrateNotulenFiles() {
+            if (fileMigrationRunning || currentUserRole !== 'admin' || !dataLoaded) return;
+            const pending = notulenData.filter(n => n && n.fileData);
+            if (!pending.length) return;
+            fileMigrationRunning = true;
+            let moved = 0;
+            try {
+                for (const n of pending) {
+                    await storeNotulenFile(n.id, n.fileData, { name: n.fileName, type: n.fileType, size: n.fileSize });
+                    const check = (await fileRef(n.id).once('value')).val();
+                    if (!check || check.data !== n.fileData) throw new Error('verifikasi file ' + (n.fileName || n.id) + ' gagal');
+                    const cur = notulenData.find(x => x.id === n.id);
+                    if (cur && cur.fileData === n.fileData) { delete cur.fileData; cur.fileStored = 'files'; moved++; }
+                }
+            } catch (err) {
+                console.warn('Pemindahan file notulen tertunda:', err && err.message);
+            } finally {
+                if (moved) {
+                    logOverride = { type: 'Pengaturan', action: 'ubah', title: `${moved} file PDF notulen dipindah ke penyimpanan terpisah (halaman lebih ringan)` };
+                    saveData();
+                }
+                fileMigrationRunning = false;
+            }
         }
 
         function resetData() {
@@ -4023,6 +4825,7 @@
             if (confirm('Apakah Anda yakin ingin mereset semua data ke default? Semua perubahan, notulen, dan user akan hilang!')) {
                 // Reset Firebase
                 db.ref('gsm_data_2026').remove().then(() => {
+                    db.ref('gsm_files').remove().catch(() => {});
                     loadLocalData();
                     saveData(); // Push defaults to Firebase
                     showToast('Data berhasil direset!', 'success');
@@ -4211,6 +5014,11 @@
         function applyRole(role, username) {
             currentUserRole = role;
             isAdmin = (role === 'admin' || role === 'editor');
+            document.body.classList.toggle('can-edit', isAdmin);
+            if (role === 'admin' && dataLoaded) setTimeout(migrateNotulenFiles, 1500);
+            const budgetNav = document.getElementById('budgetNavBtn');
+            if (budgetNav) budgetNav.style.display = role ? '' : 'none';
+            if (role) startBudgetListener();
             
             const badge = document.getElementById('adminBadge');
             if(badge) badge.className = `admin-badge show ${role}`;
@@ -4290,6 +5098,11 @@
         function hideAdminMode() {
             currentUserRole = null;
             isAdmin = false;
+            document.body.classList.remove('can-edit');
+            stopBudgetListener();
+            const budgetNav = document.getElementById('budgetNavBtn');
+            if (budgetNav) budgetNav.style.display = 'none';
+            stopHistoryListener();
             
             const badge = document.getElementById('adminBadge');
             if(badge) badge.className = 'admin-badge';
@@ -4316,7 +5129,7 @@
 
             // Jika logout saat di tab KPI / Users, paksa kembali ke Dashboard
             const activeView = document.querySelector('.view-section.active');
-            if (activeView && ['kpi', 'users', 'archive'].includes(activeView.id)) {
+            if (activeView && ['kpi', 'users', 'archive', 'history', 'budget'].includes(activeView.id)) {
                 showView('dashboard');
             }
             
@@ -4355,6 +5168,17 @@
                 showToast('Akses ditolak! Fitur Arsip hanya untuk admin/editor.', 'error');
                 return;
             }
+            if (viewId === 'history' && !isAdmin) {
+                showToast('Akses ditolak! Riwayat hanya untuk admin/editor.', 'error');
+                return;
+            }
+            if (viewId === 'budget' && !currentUserRole) {
+                showToast('Halaman Anggaran hanya untuk pengurus. Silakan login.', 'error');
+                return;
+            }
+            if (viewId === 'budget') { startBudgetListener(); setTimeout(renderBudget, 0); }
+            if (viewId === 'history') startHistoryListener();
+            if (viewId === 'calendar') { if (!calInitialized) calendarInitMonth(); setTimeout(renderCalendar, 0); }
             if (viewId === 'users' && currentUserRole !== 'admin') {
                 showToast('Akses ditolak! Fitur Users hanya untuk Super Admin.', 'error');
                 return;
@@ -4498,6 +5322,7 @@
                 }
                 try {
                     await db.ref('gsm_roles/' + uid).update({ name, role, updatedAt: new Date().toISOString() });
+                    logEvent('Akun', 'ubah', `${name || current.email} (${role})`, current.role !== role ? ['peran'] : ['nama']);
                     showToast('Data akun berhasil diperbarui!', 'success');
                     closeUserModal();
                 } catch (err) {
@@ -4523,6 +5348,7 @@
                     createdAt: new Date().toISOString(),
                     createdBy: currentUserName()
                 });
+                logEvent('Akun', 'buat', `${name} (${role})`);
                 showToast(`Akun ${name} berhasil dibuat. Sampaikan email & password awal secara pribadi.`, 'success');
                 closeUserModal();
             } catch (err) {
@@ -4555,6 +5381,7 @@
             }
             const isMe = authUser && authUser.uid === uid;
             if (!confirm(`Cabut hak akses ${user.name || user.email}?${isMe ? '\n\nIni akun Anda sendiri; Anda akan langsung keluar.' : ''}\n\nAkun tidak bisa login ke aplikasi lagi. Untuk menghapus akunnya sepenuhnya, gunakan Firebase Console → Authentication.`)) return;
+            if (!isMe) logEvent('Akun', 'cabut', user.name || user.email);
             db.ref('gsm_roles/' + uid).remove()
                 .then(() => showToast('Hak akses berhasil dicabut.', 'success'))
                 .catch(err => showToast('Gagal: ' + err.message, 'error'));
@@ -4819,6 +5646,9 @@
             const timelinessRate = calculateTimelinessRate();
             const avgParticipants = calculateAvgParticipants();
             const avgQuality = calculateAvgQuality();
+            const started = startedPrograms();
+            const partPct = avgParticipants === null ? 0 : Math.min(avgParticipants / kpiSettings.targetParticipation * 100, 100);
+            const qualPct = avgQuality === null ? 0 : (avgQuality / 10) * 100;
             
             container.innerHTML = `
                 <div class="kpi-card">
@@ -4842,14 +5672,14 @@
                         <h3>Ketepatan Waktu</h3>
                         <div class="kpi-icon"><i class="fas fa-clock"></i></div>
                     </div>
-                    <div class="kpi-value">${timelinessRate}%</div>
+                    <div class="kpi-value">${timelinessRate || 0}%</div>
                     <div class="kpi-label">dari target ${kpiSettings.targetTimeliness}%</div>
                     <div class="kpi-progress">
-                        <div class="kpi-progress-bar ${getProgressClass(timelinessRate)}" style="width: ${timelinessRate}%"></div>
+                        <div class="kpi-progress-bar ${getProgressClass(timelinessRate || 0)}" style="width: ${timelinessRate || 0}%"></div>
                     </div>
                     <div class="kpi-target">
                         <span>Tepat Waktu</span>
-                        <span>${programsData.filter(p => p.kpi?.status !== 'delayed').length}/${programsData.length}</span>
+                        <span>${started.filter(p => p.kpi.status !== 'delayed').length}/${started.length} program berjalan</span>
                     </div>
                 </div>
 
@@ -4858,14 +5688,14 @@
                         <h3>Partisipasi Rata-rata</h3>
                         <div class="kpi-icon"><i class="fas fa-users"></i></div>
                     </div>
-                    <div class="kpi-value">${avgParticipants}</div>
+                    <div class="kpi-value">${avgParticipants || 0}</div>
                     <div class="kpi-label">dari target ${kpiSettings.targetParticipation} peserta</div>
                     <div class="kpi-progress">
-                        <div class="kpi-progress-bar ${getProgressClass(Math.min(avgParticipants / kpiSettings.targetParticipation * 100, 100))}" style="width: ${Math.min(avgParticipants / kpiSettings.targetParticipation * 100, 100)}%"></div>
+                        <div class="kpi-progress-bar ${getProgressClass(partPct)}" style="width: ${partPct}%"></div>
                     </div>
                     <div class="kpi-target">
                         <span>Total Peserta</span>
-                        <span>${programsData.reduce((sum, p) => sum + (p.kpi?.participants || 0), 0)}</span>
+                        <span>${started.reduce((sum, p) => sum + (Number(p.kpi.participants) || 0), 0)}</span>
                     </div>
                 </div>
 
@@ -4874,14 +5704,14 @@
                         <h3>Kualitas Rata-rata</h3>
                         <div class="kpi-icon"><i class="fas fa-star"></i></div>
                     </div>
-                    <div class="kpi-value">${avgQuality}/10</div>
+                    <div class="kpi-value">${avgQuality || 0}/10</div>
                     <div class="kpi-label">dari target ${kpiSettings.targetQuality}/10</div>
                     <div class="kpi-progress">
-                        <div class="kpi-progress-bar ${getProgressClass((avgQuality / 10) * 100)}" style="width: ${(avgQuality / 10) * 100}%"></div>
+                        <div class="kpi-progress-bar ${getProgressClass(qualPct)}" style="width: ${qualPct}%"></div>
                     </div>
                     <div class="kpi-target">
                         <span>Skor Kualitas</span>
-                        <span>${avgQuality >= kpiSettings.targetQuality ? '✓' : '✗'} Target</span>
+                        <span>${(avgQuality || 0) >= kpiSettings.targetQuality ? '✓' : '✗'} Target</span>
                     </div>
                 </div>
             `;
@@ -4898,21 +5728,30 @@
             return programsData.length > 0 ? Math.round((completed / programsData.length) * 100) : 0;
         }
 
+        // Program yang sudah dimulai (Sedang Berjalan, Selesai, atau Terlambat).
+        // Program "Belum Dimulai" tidak ikut dihitung, walaupun kolom peserta/kualitasnya pernah terisi.
+        function startedPrograms() {
+            return programsData.filter(p => p.kpi && ['in-progress', 'completed', 'delayed'].includes(p.kpi.status));
+        }
+
+        // Ketepatan waktu: dari program yang sudah dimulai, berapa yang tidak terlambat. null = belum ada data
         function calculateTimelinessRate() {
-            const onTime = programsData.filter(p => p.kpi?.status !== 'delayed').length;
-            return programsData.length > 0 ? Math.round((onTime / programsData.length) * 100) : 0;
+            const started = startedPrograms();
+            if (!started.length) return null;
+            const onTime = started.filter(p => p.kpi.status !== 'delayed').length;
+            return Math.round((onTime / started.length) * 100);
         }
 
         function calculateAvgParticipants() {
-            const total = programsData.reduce((sum, p) => sum + (p.kpi?.participants || 0), 0);
-            const active = programsData.filter(p => p.kpi?.participants > 0).length;
-            return active > 0 ? Math.round(total / active) : 0;
+            const rows = startedPrograms().filter(p => Number(p.kpi.participants) > 0);
+            if (!rows.length) return null;
+            return Math.round(rows.reduce((sum, p) => sum + Number(p.kpi.participants), 0) / rows.length);
         }
 
         function calculateAvgQuality() {
-            const total = programsData.reduce((sum, p) => sum + (p.kpi?.quality || 0), 0);
-            const rated = programsData.filter(p => p.kpi?.quality > 0).length;
-            return rated > 0 ? (total / rated).toFixed(1) : 0;
+            const rows = startedPrograms().filter(p => Number(p.kpi.quality) > 0);
+            if (!rows.length) return null;
+            return (rows.reduce((sum, p) => sum + Number(p.kpi.quality), 0) / rows.length).toFixed(1);
         }
 
         function renderKpiChart() {
@@ -5094,9 +5933,9 @@
                 [],
                 ["KINERJA KESELURUHAN", "NILAI"],
                 ["Penyelesaian Program (%)", calculateCompletionRate() + "%"],
-                ["Ketepatan Waktu (%)", calculateTimelinessRate() + "%"],
-                ["Rata-rata Partisipasi (Orang)", calculateAvgParticipants()],
-                ["Rata-rata Kualitas (1-10)", calculateAvgQuality()],
+                ["Ketepatan Waktu (%)", (calculateTimelinessRate() || 0) + "%"],
+                ["Rata-rata Partisipasi (Orang)", calculateAvgParticipants() || 0],
+                ["Rata-rata Kualitas (1-10)", calculateAvgQuality() || 0],
                 [],
                 ["PROGRESS PER KATEGORI", "NILAI (%)"]
             ];
@@ -5244,9 +6083,11 @@
 
             try {
                 const base64File = await fileToBase64(selectedFile);
-                
+                const newId = Date.now();
+                await storeNotulenFile(newId, base64File, { name: selectedFile.name, type: selectedFile.type, size: selectedFile.size });
+
                 const newNotulen = {
-                    id: Date.now(),
+                    id: newId,
                     title: document.getElementById('notulenTitle').value,
                     date: document.getElementById('notulenDate').value,
                     meetingId: document.getElementById('notulenMeetingId').value,
@@ -5254,7 +6095,7 @@
                     fileName: selectedFile.name,
                     fileType: selectedFile.type,
                     fileSize: selectedFile.size,
-                    fileData: base64File,
+                    fileStored: 'files',
                     status: document.getElementById('notulenStatus').value,
                     createdAt: new Date().toISOString(),
                     updatedAt: new Date().toISOString()
@@ -5314,13 +6155,15 @@
             if (index === -1) return;
 
             try {
-                let fileData = notulenData[index].fileData;
                 let fileName = notulenData[index].fileName;
                 let fileType = notulenData[index].fileType;
                 let fileSize = notulenData[index].fileSize;
 
+                let newFile = false;
                 if (editSelectedFile) {
-                    fileData = await fileToBase64(editSelectedFile);
+                    const dataUrl = await fileToBase64(editSelectedFile);
+                    await storeNotulenFile(id, dataUrl, { name: editSelectedFile.name, type: editSelectedFile.type, size: editSelectedFile.size });
+                    newFile = true;
                     fileName = editSelectedFile.name;
                     fileType = editSelectedFile.type;
                     fileSize = editSelectedFile.size;
@@ -5334,10 +6177,10 @@
                     fileName: fileName,
                     fileType: fileType,
                     fileSize: fileSize,
-                    fileData: fileData,
                     status: document.getElementById('editNotulenStatus').value,
                     updatedAt: new Date().toISOString()
                 };
+                if (newFile) { delete notulenData[index].fileData; notulenData[index].fileStored = 'files'; }
 
                 if (saveData()) {
                     closeEditNotulenModal();
@@ -5351,7 +6194,7 @@
             }
         });
 
-        function downloadNotulen(id) {
+        async function downloadNotulen(id) {
             const parsedId = Number(id);
             const notulen = notulenData.find(n => n.id === parsedId);
             if (!notulen) return;
@@ -5362,7 +6205,9 @@
             }
 
             try {
-                const linkSource = notulen.fileData;
+                if (!notulen.fileData) showToast('Menyiapkan file…', 'info');
+                const linkSource = notulen.fileData || await loadNotulenFile(notulen);
+                if (!linkSource) { showToast('File notulen tidak ditemukan.', 'error'); return; }
                 const downloadLink = document.createElement('a');
                 const fileName = notulen.fileName || 'notulen.pdf';
                 
@@ -5389,7 +6234,7 @@
             const index = notulenData.findIndex(n => n.id === parsedId);
             if (index !== -1) {
                 notulenData.splice(index, 1);
-                saveData();
+                if (saveData()) fileRef(parsedId).remove().catch(err => console.warn('File notulen belum terhapus:', err && err.message));
                 showToast('Notulen berhasil dihapus!', 'success');
                 renderNotulenList();
                 renderMeetings();
@@ -5418,6 +6263,11 @@
             document.getElementById('viewModalMethod').innerHTML = formatText(item.method || '-');
             document.getElementById('viewModalOutcome').innerHTML = formatText(item.outcome || '-');
             document.getElementById('viewModalImpact').innerHTML = formatText(item.impact || '-');
+
+            const bRows = archived ? null : budgetForItem(type, item.id);
+            document.getElementById('viewRowBudget').style.display = bRows ? '' : 'none';
+            document.getElementById('viewModalBudget').innerHTML = bRows ? bRows.map(b =>
+                `<div class="budget-mini"><span>${escapeHtml(b.title)}</span><span>Rencana <strong>${rupiah(b.plan)}</strong> · ${b.section === 'in' ? 'Masuk' : 'Terpakai'} <strong>${rupiah(b.actual)}</strong> (${pctText(b.actual, b.plan)})</span></div>`).join('') + `<small style="color: var(--text-light);">RAB ${escapeHtml(budgetYear)} · hanya terlihat oleh pengurus</small>` : '';
 
             // Item lain dengan judul yang sama (mis. Program "Pesta Sekolah Minggu" & Keuangan "Pesta Sekolah Minggu")
             const relatedRow = document.getElementById('viewRowRelated');
@@ -6515,17 +7365,27 @@
             showToast(withCurrentData ? 'Data aktif berhasil diexport!' : 'Template berhasil diunduh!', 'success');
         }
 
-        function downloadBackupJson() {
+        async function downloadBackupJson() {
             if (!isAdmin) return;
+            // File PDF disimpan terpisah; untuk backup digabungkan kembali agar satu file lengkap
+            let notulenFull = notulenData;
+            try {
+                showToast('Menyiapkan backup…', 'info');
+                const files = (await db.ref('gsm_files').once('value')).val() || {};
+                notulenFull = notulenData.map(n => (n.fileData || !files[n.id] ? n : { ...n, fileData: files[n.id].data }));
+            } catch (err) {
+                showToast('File PDF notulen tidak ikut dalam backup: ' + (err && err.message || err), 'error');
+            }
             const backup = {
                 exportedAt: new Date().toISOString(),
                 programs: programsData,
                 finance: financeData,
                 meetings: meetingsData,
-                notulen: notulenData,
+                notulen: notulenFull,
                 kpiSettings: kpiSettings,
                 archive: archiveData,
-                theme: themeSettings
+                theme: themeSettings,
+                footer: footerSettings
             };
             const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -6705,6 +7565,63 @@
             const name = THEME_PRESETS[themeSettings.preset] ? THEME_PRESETS[themeSettings.preset].name : 'Kustom';
             closeThemeModal();
             showToast(`Tema "${name}" disimpan dan berlaku untuk semua pengunjung`, 'success');
+        }
+
+        // ==================== FOOTER ====================
+        function sanitizeFooter(f) {
+            if (!f || typeof f !== 'object') return null;
+            const clean = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 80) : '');
+            const periode = clean(f.periode), tanggal = clean(f.tanggal);
+            if (!periode && !tanggal) return null;
+            return { periode: periode || DEFAULT_FOOTER.periode, tanggal: tanggal || DEFAULT_FOOTER.tanggal };
+        }
+
+        function currentFooter() {
+            return footerSettings || DEFAULT_FOOTER;
+        }
+
+        function renderFooter() {
+            const f = currentFooter();
+            const p = document.getElementById('footerPeriode');
+            const t = document.getElementById('footerTanggal');
+            if (p) p.textContent = f.periode;
+            if (t) t.textContent = f.tanggal;
+        }
+
+        function openFooterModal() {
+            if (currentUserRole !== 'admin') {
+                showToast('Hanya Super Admin yang dapat mengatur footer!', 'error');
+                return;
+            }
+            const f = currentFooter();
+            document.getElementById('footerPeriodeInput').value = f.periode;
+            document.getElementById('footerTanggalInput').value = f.tanggal;
+            document.getElementById('footerModal').style.display = 'flex';
+        }
+
+        function closeFooterModal() {
+            document.getElementById('footerModal').style.display = 'none';
+        }
+
+        function resetFooterInputs() {
+            document.getElementById('footerPeriodeInput').value = DEFAULT_FOOTER.periode;
+            document.getElementById('footerTanggalInput').value = DEFAULT_FOOTER.tanggal;
+        }
+
+        function saveFooter(e) {
+            if (e) e.preventDefault();
+            if (currentUserRole !== 'admin') return;
+            const next = sanitizeFooter({
+                periode: document.getElementById('footerPeriodeInput').value,
+                tanggal: document.getElementById('footerTanggalInput').value
+            });
+            if (!next) { showToast('Isi periode dan tanggal terlebih dahulu.', 'error'); return; }
+            const previous = footerSettings;
+            footerSettings = next;
+            if (!saveData()) { footerSettings = previous; return; }
+            renderFooter();
+            closeFooterModal();
+            showToast('Footer disimpan dan berlaku untuk semua pengunjung', 'success');
         }
 
         // ==================== PENCARIAN ====================
@@ -6908,6 +7825,1129 @@
             card.style.transition = 'box-shadow 0.3s ease';
             card.style.boxShadow = '0 0 0 3px var(--accent)';
             setTimeout(() => { card.style.boxShadow = ''; }, 2000);
+        }
+
+        // ==================== ANGGARAN (RAB) ====================
+        // Disimpan terpisah di gsm_budget/<tahun> agar hanya pengurus yang login bisa membacanya.
+        //   lines/<id>: { id, section: 'in'|'out', order, title, plan, kind?: 'opening'|'closing',
+        //                 rule?: { type: 'percent', pct, of: [lineId] }, links?: [{ type, id }], note? }
+        //   tx/<id>:    { id, lineId, date: 'YYYY-MM-DD', amount, note, by, uid, at }
+        let budgetRef = null;
+        let budgetAll = {};
+        let budgetYear = null;
+        let budgetLoading = false;
+        let budgetError = null;
+        const budgetOpen = new Set();   // baris yang sedang dibuka rinciannya
+
+        function rupiah(n) {
+            const v = Math.round(Number(n) || 0);
+            return (v < 0 ? '-Rp ' : 'Rp ') + Math.abs(v).toLocaleString('id-ID');
+        }
+
+        function parseRupiah(str) {
+            const digits = String(str == null ? '' : str).replace(/[^0-9]/g, '');
+            return digits ? Number(digits) : 0;
+        }
+
+        function budgetCanEdit() { return currentUserRole === 'admin' || currentUserRole === 'editor'; }
+
+        function startBudgetListener() {
+            if (budgetRef || !currentUserRole) return;
+            budgetLoading = true;
+            budgetError = null;
+            budgetRef = db.ref('gsm_budget');
+            budgetRef.on('value', snap => {
+                budgetAll = snap.val() || {};
+                budgetLoading = false;
+                if (!budgetYear || !budgetAll[budgetYear]) budgetYear = pickBudgetYear();
+                renderBudget();
+            }, err => {
+                budgetLoading = false;
+                budgetRef = null;
+                budgetError = (err && err.message) || 'akses ditolak';
+                renderBudget();
+            });
+        }
+
+        function stopBudgetListener() {
+            if (budgetRef) { budgetRef.off(); budgetRef = null; }
+            budgetAll = {};
+            budgetYear = null;
+            budgetOpen.clear();
+        }
+
+        function budgetYears() {
+            return Object.keys(budgetAll || {}).filter(y => /^\d{4}$/.test(y)).sort();
+        }
+
+        function pickBudgetYear() {
+            const years = budgetYears();
+            if (!years.length) return null;
+            const p = String(getDisplayYear() || '');
+            if (years.includes(p)) return p;
+            const now = String(new Date().getFullYear());
+            if (years.includes(now)) return now;
+            return years[years.length - 1];
+        }
+
+        function budgetLinesOf(yd) {
+            return Object.values((yd && yd.lines) || {}).filter(l => l && l.id)
+                .sort((a, b) => (a.section === b.section ? 0 : a.section === 'in' ? -1 : 1) || (a.order || 0) - (b.order || 0));
+        }
+
+        function budgetTxOf(yd) {
+            return Object.values((yd && yd.tx) || {}).filter(t => t && t.id)
+                .sort((a, b) => String(a.date).localeCompare(String(b.date)) || (a.at || 0) - (b.at || 0));
+        }
+
+        // Semua angka RAB untuk satu tahun
+        function budgetCalc(yd) {
+            const lines = budgetLinesOf(yd);
+            const tx = budgetTxOf(yd);
+            const byId = new Map(lines.map(l => [l.id, l]));
+            const actual = new Map();
+            tx.forEach(t => actual.set(t.lineId, (actual.get(t.lineId) || 0) + (Number(t.amount) || 0)));
+            const basePlan = l => Number(l.plan) || 0;
+            const plan = new Map();
+            lines.forEach(l => {
+                if (l.kind === 'closing') return;
+                if (l.rule && l.rule.type === 'percent') {
+                    const src = (l.rule.of || []).map(id => byId.get(id)).filter(Boolean);
+                    plan.set(l.id, Math.round(src.reduce((s, x) => s + basePlan(x), 0) * (Number(l.rule.pct) || 0) / 100));
+                } else plan.set(l.id, basePlan(l));
+            });
+            const sum = (sec, m) => lines.filter(l => l.section === sec && l.kind !== 'closing').reduce((s, l) => s + (m.get(l.id) || 0), 0);
+            const inPlan = sum('in', plan), inAct = sum('in', actual);
+            const outPlan = sum('out', plan), outAct = sum('out', actual);
+            const closing = lines.find(l => l.kind === 'closing');
+            if (closing) { plan.set(closing.id, inPlan - outPlan); actual.set(closing.id, inAct - outAct); }
+            // Kewajiban baris persentase menurut realisasi sumbernya (mis. 10% dari hasil Pesta SM yang sudah masuk)
+            const owed = new Map();
+            lines.filter(l => l.rule && l.rule.type === 'percent').forEach(l => {
+                const srcAct = (l.rule.of || []).reduce((s, id) => s + (actual.get(id) || 0), 0);
+                owed.set(l.id, Math.round(srcAct * (Number(l.rule.pct) || 0) / 100));
+            });
+            return {
+                lines, tx, byId, plan, actual, owed, closing,
+                inPlan, inAct, outPlan, outAct,
+                totalOutPlan: outPlan + (closing ? inPlan - outPlan : 0),
+                totalOutAct: outAct + (closing ? inAct - outAct : 0),
+                cash: inAct - outAct
+            };
+        }
+
+        function pctText(a, p) {
+            if (!p) return a ? '–' : '0%';
+            return Math.round(a / p * 100) + '%';
+        }
+
+        function linkLabel(link) {
+            const list = link.type === 'program' ? programsData : link.type === 'finance' ? financeData : link.type === 'meeting' ? meetingsData : [];
+            const it = list.find(x => x.id === Number(link.id));
+            return it ? it.title : null;
+        }
+
+        function renderBudget() {
+            const box = document.getElementById('budgetContent');
+            if (!box) return;
+            const canEdit = budgetCanEdit();
+            document.querySelectorAll('.budget-edit-only').forEach(el => { el.style.display = canEdit ? '' : 'none'; });
+            const sel = document.getElementById('budgetYearSelect');
+            const years = budgetYears();
+            if (sel) {
+                sel.innerHTML = years.map(y => `<option value="${y}" ${y === budgetYear ? 'selected' : ''}>RAB ${y}</option>`).join('');
+                sel.style.display = years.length ? '' : 'none';
+            }
+            if (!currentUserRole) { box.innerHTML = '<div class="budget-empty">Halaman Anggaran hanya untuk pengurus. Silakan login.</div>'; return; }
+            if (budgetError) { box.innerHTML = `<div class="budget-empty">Anggaran belum bisa dibuka (${escapeHtml(budgetError)}).</div>`; return; }
+            if (budgetLoading) { box.innerHTML = '<div class="budget-empty">Memuat anggaran…</div>'; return; }
+            if (!budgetYear) {
+                box.innerHTML = `<div class="budget-empty">Belum ada RAB.${canEdit ? ' Import RAB dari file Excel (format seperti "RAB 2027 Resort Tangerang") untuk memulai.' : ' Admin/Editor dapat meng-import RAB dari Excel.'}</div>`;
+                return;
+            }
+            const c = budgetCalc(budgetAll[budgetYear]);
+            const bar = (a, p, out) => {
+                const r = p ? Math.min(a / p, 1.5) : 0;
+                const over = out && p && a > p;
+                return `<div class="budget-bar"><span style="width: ${Math.min(r, 1) * 100}%" class="${over ? 'over' : ''}"></span></div>`;
+            };
+            const lineRow = (l, i) => {
+                const p = c.plan.get(l.id) || 0, a = c.actual.get(l.id) || 0;
+                const isClosing = l.kind === 'closing';
+                const txs = c.tx.filter(t => t.lineId === l.id);
+                const links = (l.links || []).map(k => ({ k, name: linkLabel(k) })).filter(x => x.name);
+                const ruleTxt = l.rule && l.rule.type === 'percent'
+                    ? `<div class="budget-sub">${escapeHtml(String(l.rule.pct))}% dari ${(l.rule.of || []).length} baris penerimaan${c.owed.get(l.id) ? ` · kewajiban dari realisasi: <strong>${rupiah(c.owed.get(l.id))}</strong>` : ''}</div>` : '';
+                const open = budgetOpen.has(l.id);
+                const sub = isClosing ? '<div class="budget-sub">Dihitung otomatis: penerimaan − pengeluaran</div>' : ruleTxt;
+                const chips = links.length ? `<div class="budget-links">${links.map(x => `<button type="button" class="budget-link" onclick="event.stopPropagation(); openViewModal(${Number(x.k.id)}, '${x.k.type}')">${escapeHtml(x.name)}</button>`).join('')}</div>` : '';
+                const actions = canEdit && !isClosing ? `<button type="button" class="budget-icon" title="Catat transaksi" onclick="event.stopPropagation(); openBudgetTxModal(null, '${escapeHtml(l.id)}')"><i class="fas fa-plus"></i></button><button type="button" class="budget-icon" title="Ubah baris" onclick="event.stopPropagation(); openBudgetLineModal('${escapeHtml(l.id)}')"><i class="fas fa-pen"></i></button>` : '';
+                let html = `<tr class="budget-row${isClosing ? ' closing' : ''}${open ? ' open' : ''}" ${isClosing ? '' : `onclick="toggleBudgetLine('${escapeHtml(l.id)}')"`}>
+                    <td class="no">${isClosing ? '' : i + 1}</td>
+                    <td><div class="budget-title">${!isClosing && txs.length ? `<i class="fas fa-chevron-${open ? 'down' : 'right'}"></i> ` : ''}${escapeHtml(l.title)}</div>${sub}${chips}</td>
+                    <td class="num">${rupiah(p)}</td>
+                    <td class="num">${rupiah(a)}${txs.length ? `<div class="budget-sub">${txs.length} transaksi</div>` : ''}</td>
+                    <td class="pct">${pctText(a, p)}${isClosing ? '' : bar(a, p, l.section === 'out')}</td>
+                    <td class="act">${actions}</td>
+                </tr>`;
+                if (open && txs.length) {
+                    html += `<tr class="budget-detail"><td class="no"></td><td colspan="5"><table class="budget-tx-mini">${txs.map(t => `<tr><td>${escapeHtml(formatTxDate(t.date))}</td><td>${escapeHtml(t.note || '-')}</td><td class="num">${rupiah(t.amount)}</td><td class="act">${canEdit ? `<button type="button" class="budget-icon" title="Ubah transaksi" onclick="openBudgetTxModal('${escapeHtml(t.id)}')"><i class="fas fa-pen"></i></button>` : ''}</td></tr>`).join('')}</table></td></tr>`;
+                }
+                return html;
+            };
+            const table = (sec, title) => {
+                const ls = c.lines.filter(l => l.section === sec);
+                const normal = ls.filter(l => l.kind !== 'closing');
+                const closing = ls.filter(l => l.kind === 'closing');
+                const tp = sec === 'in' ? c.inPlan : c.totalOutPlan, ta = sec === 'in' ? c.inAct : c.totalOutAct;
+                return `<h3 class="budget-section-title">${title}</h3>
+                <div class="budget-table-wrap"><table class="budget-table">
+                    <thead><tr><th class="no">No</th><th>Keterangan</th><th class="num">Rencana</th><th class="num">Realisasi</th><th class="pct">%</th><th class="act"></th></tr></thead>
+                    <tbody>${normal.map(lineRow).join('')}${closing.map(l => lineRow(l, 0)).join('')}</tbody>
+                    <tfoot><tr><td class="no"></td><td>TOTAL ${sec === 'in' ? 'PENERIMAAN' : 'PENGELUARAN'}</td><td class="num">${rupiah(tp)}</td><td class="num">${rupiah(ta)}</td><td class="pct">${pctText(ta, tp)}</td><td></td></tr></tfoot>
+                </table></div>`;
+            };
+            // Buku kas dengan saldo berjalan
+            let run = 0;
+            const ledger = c.tx.map(t => {
+                const l = c.byId.get(t.lineId);
+                const isIn = l ? l.section === 'in' : true;
+                run += isIn ? Number(t.amount) || 0 : -(Number(t.amount) || 0);
+                return `<tr><td>${escapeHtml(formatTxDate(t.date))}</td><td>${escapeHtml(t.note || '-')}<div class="budget-sub">${escapeHtml(l ? l.title : '(baris RAB terhapus)')} · dicatat ${escapeHtml(t.by || '?')}</div></td><td class="num in">${isIn ? rupiah(t.amount) : ''}</td><td class="num out">${isIn ? '' : rupiah(t.amount)}</td><td class="num">${rupiah(run)}</td><td class="act">${canEdit ? `<button type="button" class="budget-icon" title="Ubah transaksi" onclick="openBudgetTxModal('${escapeHtml(t.id)}')"><i class="fas fa-pen"></i></button>` : ''}</td></tr>`;
+            }).reverse().join('');
+            const spend = c.outPlan ? Math.round(c.outAct / c.outPlan * 100) : 0;
+            box.innerHTML = `
+                <div class="budget-cards">
+                    <div class="budget-card"><span>Penerimaan</span><strong>${rupiah(c.inAct)}</strong><small>dari rencana ${rupiah(c.inPlan)} (${pctText(c.inAct, c.inPlan)})</small></div>
+                    <div class="budget-card"><span>Pengeluaran</span><strong>${rupiah(c.outAct)}</strong><small>dari rencana ${rupiah(c.outPlan)} (${spend}% terpakai)</small></div>
+                    <div class="budget-card cash"><span>Saldo kas sekarang</span><strong>${rupiah(c.cash)}</strong><small>penerimaan − pengeluaran yang sudah tercatat</small></div>
+                    <div class="budget-card"><span>Rencana saldo 31 Des ${escapeHtml(budgetYear)}</span><strong>${rupiah(c.inPlan - c.outPlan)}</strong><small>${c.inPlan - c.outPlan < 0 ? 'Rencana pengeluaran melebihi penerimaan' : 'Sisa bila semua sesuai rencana'}</small></div>
+                </div>
+                ${table('in', 'A. Penerimaan')}
+                ${table('out', 'B. Pengeluaran')}
+                <h3 class="budget-section-title">Buku Kas ${escapeHtml(budgetYear)} <small>(${c.tx.length} transaksi, terbaru di atas)</small></h3>
+                ${c.tx.length ? `<div class="budget-table-wrap"><table class="budget-table ledger"><thead><tr><th>Tanggal</th><th>Keterangan</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Saldo</th><th class="act"></th></tr></thead><tbody>${ledger}</tbody></table></div>`
+                    : `<div class="budget-empty small">Belum ada transaksi.${canEdit ? ' Tekan <strong>Catat transaksi</strong> untuk mencatat uang masuk atau keluar.' : ''}</div>`}`;
+        }
+
+        function formatTxDate(iso) {
+            const d = parseIsoDay(iso);
+            return d ? d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : (iso || '-');
+        }
+
+        function toggleBudgetLine(id) {
+            if (budgetOpen.has(id)) budgetOpen.delete(id); else budgetOpen.add(id);
+            renderBudget();
+        }
+
+        function changeBudgetYear(y) {
+            budgetYear = y;
+            budgetOpen.clear();
+            renderBudget();
+        }
+
+        function budgetPath(sub) { return `gsm_budget/${budgetYear}/${sub}`; }
+
+        function budgetWrite(promise, okMsg, log) {
+            return Promise.resolve(promise).then(() => {
+                if (okMsg) showToast(okMsg, 'success');
+                if (log) logEvent('Anggaran', log.action, log.title, log.fields);
+                return true;
+            }).catch(err => {
+                showToast('Gagal menyimpan anggaran: ' + ((err && err.message) || err), 'error');
+                return false;
+            });
+        }
+
+        function newBudgetId(prefix) {
+            return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        }
+
+        // ---- Transaksi ----
+        function openBudgetTxModal(txId, lineId) {
+            if (!budgetCanEdit() || !budgetYear) return;
+            const yd = budgetAll[budgetYear] || {};
+            const c = budgetCalc(yd);
+            const t = txId ? (yd.tx || {})[txId] : null;
+            const lid = t ? t.lineId : lineId || '';
+            const opts = sec => c.lines.filter(l => l.section === sec && l.kind !== 'closing')
+                .map(l => `<option value="${escapeHtml(l.id)}" ${l.id === lid ? 'selected' : ''}>${escapeHtml(l.title)}</option>`).join('');
+            document.getElementById('budgetTxLine').innerHTML = `<option value="">— Pilih baris RAB —</option><optgroup label="A. Penerimaan (uang masuk)">${opts('in')}</optgroup><optgroup label="B. Pengeluaran (uang keluar)">${opts('out')}</optgroup>`;
+            document.getElementById('budgetTxId').value = t ? t.id : '';
+            document.getElementById('budgetTxDate').value = t ? t.date : isoDay(new Date());
+            document.getElementById('budgetTxAmount').value = t ? Number(t.amount).toLocaleString('id-ID') : '';
+            document.getElementById('budgetTxNote').value = t ? (t.note || '') : '';
+            document.getElementById('budgetTxTitle').textContent = t ? 'Ubah Transaksi' : 'Catat Transaksi';
+            document.getElementById('budgetTxDelete').style.display = t ? '' : 'none';
+            updateBudgetTxHint();
+            document.getElementById('budgetTxModal').style.display = 'flex';
+        }
+
+        function closeBudgetTxModal() { document.getElementById('budgetTxModal').style.display = 'none'; }
+
+        function updateBudgetTxHint() {
+            const yd = budgetAll[budgetYear] || {};
+            const l = (yd.lines || {})[document.getElementById('budgetTxLine').value];
+            document.getElementById('budgetTxHint').textContent = l ? (l.section === 'in' ? 'Uang masuk ke kas' : 'Uang keluar dari kas') : '';
+            document.getElementById('budgetTxHint').className = 'budget-tx-hint ' + (l ? l.section : '');
+        }
+
+        function formatAmountInput(el) {
+            const v = parseRupiah(el.value);
+            el.value = v ? v.toLocaleString('id-ID') : '';
+        }
+
+        function saveBudgetTx(e) {
+            if (e) e.preventDefault();
+            if (!budgetCanEdit()) return;
+            const yd = budgetAll[budgetYear] || {};
+            const lineId = document.getElementById('budgetTxLine').value;
+            const line = (yd.lines || {})[lineId];
+            const date = document.getElementById('budgetTxDate').value;
+            const amount = parseRupiah(document.getElementById('budgetTxAmount').value);
+            const note = document.getElementById('budgetTxNote').value.trim().slice(0, 200);
+            if (!line) { showToast('Pilih baris RAB.', 'error'); return; }
+            if (!parseIsoDay(date)) { showToast('Isi tanggal transaksi.', 'error'); return; }
+            if (!amount || amount > 10000000000) { showToast('Isi jumlah uang yang benar.', 'error'); return; }
+            const existing = document.getElementById('budgetTxId').value;
+            const prev = existing ? (yd.tx || {})[existing] : null;
+            const id = existing || newBudgetId('t');
+            const rec = { id, lineId, date, amount, note, by: prev ? prev.by : currentUserName(), uid: prev ? prev.uid : (authUser ? authUser.uid : ''), at: prev ? prev.at : Date.now() };
+            if (prev) { rec.editedBy = currentUserName(); rec.editedAt = Date.now(); }
+            const fields = prev ? changedFields(prev, rec).filter(f => !['editedBy', 'editedAt'].includes(f)) : null;
+            budgetOpen.add(lineId);
+            budgetWrite(db.ref(budgetPath('tx/' + id)).set(rec), prev ? 'Transaksi diperbarui' : 'Transaksi dicatat',
+                { action: prev ? 'ubah' : 'tambah', title: `${line.section === 'in' ? 'Masuk' : 'Keluar'} ${rupiah(amount)} · ${line.title}${note ? ' (' + note + ')' : ''}`, fields })
+                .then(okk => { if (okk) closeBudgetTxModal(); });
+        }
+
+        function deleteBudgetTx() {
+            if (!budgetCanEdit()) return;
+            const yd = budgetAll[budgetYear] || {};
+            const id = document.getElementById('budgetTxId').value;
+            const t = (yd.tx || {})[id];
+            if (!t) return;
+            const line = (yd.lines || {})[t.lineId];
+            if (!confirm(`Hapus transaksi ${rupiah(t.amount)} (${formatTxDate(t.date)})?`)) return;
+            budgetWrite(db.ref(budgetPath('tx/' + id)).remove(), 'Transaksi dihapus',
+                { action: 'hapus', title: `${rupiah(t.amount)} · ${line ? line.title : ''}${t.note ? ' (' + t.note + ')' : ''}` })
+                .then(okk => { if (okk) closeBudgetTxModal(); });
+        }
+
+        // ---- Baris RAB ----
+        function openBudgetLineModal(lineId, section) {
+            if (!budgetCanEdit() || !budgetYear) return;
+            const yd = budgetAll[budgetYear] || {};
+            const l = lineId ? (yd.lines || {})[lineId] : null;
+            const sec = l ? l.section : (section || 'out');
+            document.getElementById('budgetLineId').value = l ? l.id : '';
+            document.getElementById('budgetLineSection').value = sec;
+            document.getElementById('budgetLineSection').disabled = !!l;
+            document.getElementById('budgetLineTitle').value = l ? l.title : '';
+            const isPct = !!(l && l.rule && l.rule.type === 'percent');
+            document.getElementById('budgetLineMode').value = isPct ? 'percent' : 'fixed';
+            document.getElementById('budgetLinePlan').value = l && !isPct ? (Number(l.plan) || 0).toLocaleString('id-ID') : '';
+            document.getElementById('budgetLinePct').value = isPct ? l.rule.pct : 10;
+            const ofSet = new Set(isPct ? l.rule.of || [] : []);
+            document.getElementById('budgetLinePctOf').innerHTML = budgetLinesOf(yd).filter(x => x.section === 'in' && x.kind !== 'closing')
+                .map(x => `<label class="budget-check"><input type="checkbox" value="${escapeHtml(x.id)}" ${ofSet.has(x.id) ? 'checked' : ''}> ${escapeHtml(x.title)} <small>${rupiah(x.plan)}</small></label>`).join('');
+            const linkSet = new Set((l && l.links || []).map(k => k.type + ':' + k.id));
+            const group = (type, label, list) => list.length ? `<div class="budget-link-group"><strong>${label}</strong>${list.map(it => `<label class="budget-check"><input type="checkbox" value="${type}:${Number(it.id)}" ${linkSet.has(type + ':' + it.id) ? 'checked' : ''}> ${escapeHtml(it.title)}</label>`).join('')}</div>` : '';
+            document.getElementById('budgetLineLinks').innerHTML = group('program', 'Program', programsData) + group('finance', 'Keuangan', financeData) + group('meeting', 'Rapat', meetingsData);
+            const hasTx = l && budgetTxOf(yd).some(t => t.lineId === l.id);
+            const del = document.getElementById('budgetLineDelete');
+            del.style.display = l && l.kind !== 'closing' ? '' : 'none';
+            del.disabled = !!hasTx;
+            del.title = hasTx ? 'Baris yang sudah punya transaksi tidak bisa dihapus' : '';
+            document.getElementById('budgetLineModalTitle').textContent = l ? 'Ubah Baris RAB' : 'Tambah Baris RAB';
+            toggleBudgetLineMode();
+            document.getElementById('budgetLineModal').style.display = 'flex';
+        }
+
+        function closeBudgetLineModal() { document.getElementById('budgetLineModal').style.display = 'none'; }
+
+        function toggleBudgetLineMode() {
+            const pct = document.getElementById('budgetLineMode').value === 'percent';
+            const isIn = document.getElementById('budgetLineSection').value === 'in';
+            document.getElementById('budgetLineModeRow').style.display = isIn ? 'none' : '';
+            if (isIn) document.getElementById('budgetLineMode').value = 'fixed';
+            document.getElementById('budgetLinePlanRow').style.display = pct && !isIn ? 'none' : '';
+            document.getElementById('budgetLinePctRow').style.display = pct && !isIn ? '' : 'none';
+        }
+
+        function saveBudgetLine(e) {
+            if (e) e.preventDefault();
+            if (!budgetCanEdit()) return;
+            const yd = budgetAll[budgetYear] || {};
+            const id = document.getElementById('budgetLineId').value;
+            const prev = id ? (yd.lines || {})[id] : null;
+            const section = prev ? prev.section : document.getElementById('budgetLineSection').value;
+            const title = document.getElementById('budgetLineTitle').value.replace(/\s+/g, ' ').trim().slice(0, 150);
+            if (!title) { showToast('Isi keterangan baris.', 'error'); return; }
+            const mode = section === 'in' ? 'fixed' : document.getElementById('budgetLineMode').value;
+            const rec = { ...(prev || {}), id: id || newBudgetId('l'), section, title };
+            if (!prev) rec.order = Math.max(0, ...budgetLinesOf(yd).filter(x => x.section === section && x.kind !== 'closing').map(x => x.order || 0)) + 1;
+            if (mode === 'percent') {
+                const pct = Number(String(document.getElementById('budgetLinePct').value).replace(',', '.'));
+                const of = [...document.querySelectorAll('#budgetLinePctOf input:checked')].map(x => x.value);
+                if (!(pct > 0 && pct <= 100) || !of.length) { showToast('Isi persentase dan pilih minimal satu baris penerimaan.', 'error'); return; }
+                rec.rule = { type: 'percent', pct, of };
+                rec.plan = 0;
+            } else {
+                delete rec.rule;
+                rec.plan = parseRupiah(document.getElementById('budgetLinePlan').value);
+            }
+            const links = [...document.querySelectorAll('#budgetLineLinks input:checked')].map(x => { const [type, lid] = x.value.split(':'); return { type, id: Number(lid) }; });
+            if (links.length) rec.links = links; else delete rec.links;
+            const fields = prev ? changedFields(prev, rec).map(f => ({ plan: 'rencana', rule: 'rumus %', links: 'tautan program', title: 'keterangan' }[f] || f)) : null;
+            budgetWrite(db.ref(budgetPath('lines/' + rec.id)).set(rec), prev ? 'Baris RAB diperbarui' : 'Baris RAB ditambahkan',
+                { action: prev ? 'ubah' : 'tambah', title: `RAB ${budgetYear}: ${title}`, fields })
+                .then(okk => { if (okk) closeBudgetLineModal(); });
+        }
+
+        function deleteBudgetLine() {
+            if (!budgetCanEdit()) return;
+            const yd = budgetAll[budgetYear] || {};
+            const id = document.getElementById('budgetLineId').value;
+            const l = (yd.lines || {})[id];
+            if (!l || l.kind === 'closing') return;
+            if (budgetTxOf(yd).some(t => t.lineId === id)) { showToast('Hapus dulu transaksi di baris ini.', 'error'); return; }
+            if (!confirm(`Hapus baris "${l.title}" dari RAB ${budgetYear}?`)) return;
+            const updates = { ['lines/' + id]: null };
+            // lepaskan dari rumus persentase yang memakainya
+            budgetLinesOf(yd).forEach(x => {
+                if (x.rule && (x.rule.of || []).includes(id)) updates['lines/' + x.id + '/rule/of'] = x.rule.of.filter(o => o !== id);
+            });
+            budgetWrite(db.ref('gsm_budget/' + budgetYear).update(updates), 'Baris RAB dihapus', { action: 'hapus', title: `RAB ${budgetYear}: ${l.title}` })
+                .then(okk => { if (okk) closeBudgetLineModal(); });
+        }
+
+        // ---- Import RAB dari Excel ----
+        let budgetImportDraft = null;
+
+        function triggerBudgetImport() {
+            if (!budgetCanEdit()) return;
+            const inp = document.getElementById('budgetImportFile');
+            inp.value = '';
+            inp.click();
+        }
+
+        // Baca file RAB: judul "A. PENERIMAAN"/"B. PENGELUARAN", kolom NO | KETERANGAN | RENCANA
+        function parseRabWorkbook(wb, fileName) {
+            const sheetName = wb.SheetNames.find(n => {
+                const ws = wb.Sheets[n];
+                return XLSX.utils.sheet_to_csv(ws).toUpperCase().includes('PENERIMAAN');
+            }) || wb.SheetNames[0];
+            const ws = wb.Sheets[sheetName];
+            const ref = XLSX.utils.decode_range(ws['!ref'] || 'A1:A1');
+            const cell = (r, c) => ws[XLSX.utils.encode_cell({ r, c })];
+            const text = (r, c) => { const x = cell(r, c); return x && x.v != null ? String(x.v).trim() : ''; };
+            let year = null;
+            const lines = [];
+            const rowToLine = new Map();
+            let section = null, order = 0;
+            for (let r = ref.s.r; r <= ref.e.r; r++) {
+                const rowText = [0, 1, 2].map(c => text(r, c)).join(' ').toUpperCase();
+                const ym = /TAHUN\s+(20\d{2})/.exec(rowText);
+                if (ym && !year) year = ym[1];
+                if (/PENERIMAAN|PEMASUKAN/.test(rowText) && !/TOTAL/.test(rowText) && !text(r, 2)) { section = 'in'; order = 0; continue; }
+                if (/PENGELUARAN/.test(rowText) && !/TOTAL/.test(rowText) && !text(r, 2)) { section = 'out'; order = 0; continue; }
+                if (!section) continue;
+                const no = text(r, 0), title = text(r, 1).replace(/\s+/g, ' ');
+                if (!title || /^KETERANGAN$/i.test(title) || /^TOTAL/i.test(title)) continue;
+                if (no && !/^\d+\.?$/.test(no)) continue;
+                const c = cell(r, 2);
+                const line = { id: null, section, order: ++order, title, plan: c && typeof c.v === 'number' ? Math.round(c.v) : 0 };
+                if (/saldo\s+(31\s+desember|akhir)/i.test(title)) line.kind = 'closing';
+                else if (/saldo\s+awal/i.test(title)) line.kind = 'opening';
+                // =SUM(C6:C10)*10%  → 10% dari baris 6–10
+                const f = c && c.f ? String(c.f).replace(/\$/g, '') : '';
+                const fm = /SUM\(\s*C(\d+)\s*:\s*C(\d+)\s*\)\s*\*\s*(\d+(?:[.,]\d+)?)\s*%/i.exec(f);
+                if (fm && section === 'out') line.ruleRows = { from: +fm[1], to: +fm[2], pct: Number(fm[3].replace(',', '.')) };
+                lines.push(line);
+                rowToLine.set(r + 1, line);
+            }
+            if (!year) { const m = /(20\d{2})/.exec(fileName || ''); year = m ? m[1] : String(getDisplayYear() || new Date().getFullYear()); }
+            return { year, lines, rowToLine, sheetName };
+        }
+
+        function handleBudgetImportFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array', cellFormula: true });
+                    const parsed = parseRabWorkbook(wb, file.name);
+                    if (!parsed.lines.length) { showToast('Tidak menemukan baris RAB. Pastikan ada judul "A. PENERIMAAN" dan "B. PENGELUARAN" dengan kolom NO, KETERANGAN, RENCANA.', 'error'); return; }
+                    budgetImportDraft = parsed;
+                    showBudgetImportPreview();
+                } catch (err) {
+                    showToast('File tidak bisa dibaca: ' + ((err && err.message) || err), 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function showBudgetImportPreview() {
+            const d = budgetImportDraft;
+            if (!d) return;
+            document.getElementById('budgetImportYear').value = d.year;
+            const sum = sec => d.lines.filter(l => l.section === sec && l.kind !== 'closing' && !l.ruleRows).reduce((s, l) => s + l.plan, 0);
+            const rows = d.lines.map(l => {
+                let planTxt = rupiah(l.plan);
+                if (l.kind === 'closing') planTxt = 'otomatis';
+                if (l.ruleRows) {
+                    const src = [];
+                    for (let r = l.ruleRows.from; r <= l.ruleRows.to; r++) if (d.rowToLine.get(r)) src.push(d.rowToLine.get(r).title);
+                    planTxt = `${l.ruleRows.pct}% dari ${src.length} baris`;
+                }
+                return `<tr><td>${l.section === 'in' ? 'A' : 'B'}${l.order}</td><td>${escapeHtml(l.title)}</td><td class="num">${escapeHtml(planTxt)}</td></tr>`;
+            }).join('');
+            document.getElementById('budgetImportPreview').innerHTML = `
+                <p>${d.lines.filter(l => l.section === 'in').length} baris penerimaan (rencana ${rupiah(sum('in'))}) dan ${d.lines.filter(l => l.section === 'out').length} baris pengeluaran dari sheet <strong>${escapeHtml(d.sheetName)}</strong>.</p>
+                <div class="budget-table-wrap" style="max-height: 300px;"><table class="budget-table compact"><tbody>${rows}</tbody></table></div>`;
+            const exists = budgetAll[d.year] && Object.keys(budgetAll[d.year].lines || {}).length;
+            document.getElementById('budgetImportWarn').textContent = exists
+                ? `RAB ${d.year} sudah ada. Rencana baris dengan keterangan yang sama akan diperbarui, baris baru ditambahkan; transaksi tidak berubah.`
+                : '';
+            document.getElementById('budgetImportModal').style.display = 'flex';
+        }
+
+        function closeBudgetImportModal() {
+            document.getElementById('budgetImportModal').style.display = 'none';
+            budgetImportDraft = null;
+        }
+
+        function commitBudgetImport() {
+            if (!budgetCanEdit() || !budgetImportDraft) return;
+            const d = budgetImportDraft;
+            const year = String(document.getElementById('budgetImportYear').value || '').trim();
+            if (!/^20\d{2}$/.test(year)) { showToast('Isi tahun RAB (mis. 2027).', 'error'); return; }
+            const existing = (budgetAll[year] && budgetAll[year].lines) || {};
+            const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            const byTitle = new Map(Object.values(existing).map(l => [l.section + '|' + norm(l.title), l]));
+            d.lines.forEach(l => {
+                const old = byTitle.get(l.section + '|' + norm(l.title)) || (l.kind === 'closing' && Object.values(existing).find(x => x.kind === 'closing'));
+                l.id = old ? old.id : newBudgetId('l');
+                if (old && old.links) l.links = old.links;
+                if (old && old.rule) l.keepRule = old.rule;   // rumus yang sudah disesuaikan di aplikasi dipertahankan
+            });
+            const out = {};
+            d.lines.forEach(l => {
+                const rec = { id: l.id, section: l.section, order: l.order, title: l.title, plan: l.kind === 'closing' || l.ruleRows ? 0 : l.plan };
+                if (l.kind) rec.kind = l.kind;
+                if (l.links) rec.links = l.links;
+                if (l.keepRule) {
+                    rec.rule = l.keepRule;
+                    rec.plan = 0;
+                } else if (l.ruleRows) {
+                    const of = [];
+                    for (let r = l.ruleRows.from; r <= l.ruleRows.to; r++) { const src = d.rowToLine.get(r); if (src && src.section === 'in') of.push(src.id); }
+                    rec.rule = { type: 'percent', pct: l.ruleRows.pct, of };
+                }
+                out[l.id] = rec;
+            });
+            // Baris lama yang tidak ada di file tetap disimpan (bisa saja sudah punya transaksi)
+            Object.values(existing).forEach(l => { if (!out[l.id]) out[l.id] = l; });
+            const updates = { lines: out, 'meta/importedAt': new Date().toISOString(), 'meta/importedBy': currentUserName() };
+            budgetWrite(db.ref('gsm_budget/' + year).update(updates), `RAB ${year} berhasil di-import`,
+                { action: Object.keys(existing).length ? 'ubah' : 'tambah', title: `RAB ${year} di-import dari Excel (${d.lines.length} baris)` })
+                .then(okk => {
+                    if (!okk) return;
+                    budgetYear = year;
+                    closeBudgetImportModal();
+                    renderBudget();
+                });
+        }
+
+        // ---- Laporan Excel (format seperti RAB yang biasa dipakai) ----
+        function downloadBudgetReport() {
+            if (!budgetYear) return;
+            const c = budgetCalc(budgetAll[budgetYear]);
+            const aoa = [['SEKSI SEKOLAH MINGGU GKPS RESORT TANGERANG'], [`TAHUN ${budgetYear}`], [`Laporan per ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`]];
+            const formulas = [];   // [row, col, formula]
+            const block = (sec, title) => {
+                aoa.push([]);
+                aoa.push([title]);
+                aoa.push(['NO.', 'KETERANGAN', 'RENCANA', 'REALISASI', 'PERSENTASE']);
+                const first = aoa.length + 1;
+                const rowOf = new Map();
+                c.lines.filter(l => l.section === sec).forEach((l, i) => {
+                    aoa.push([l.kind === 'closing' ? '' : i + 1, l.title, c.plan.get(l.id) || 0, c.actual.get(l.id) || 0, null]);
+                    rowOf.set(l.id, aoa.length);
+                    formulas.push([aoa.length, 4, `IF(C${aoa.length}=0,0,D${aoa.length}/C${aoa.length})`]);
+                });
+                const last = aoa.length;
+                aoa.push(['', `TOTAL ${sec === 'in' ? 'PENERIMAAN' : 'PENGELUARAN'}`, null, null, null]);
+                const tr = aoa.length;
+                formulas.push([tr, 2, `SUM(C${first}:C${last})`], [tr, 3, `SUM(D${first}:D${last})`], [tr, 4, `IF(C${tr}=0,0,D${tr}/C${tr})`]);
+                return { rowOf, totalRow: tr };
+            };
+            const A = block('in', 'A. PENERIMAAN');
+            const B = block('out', 'B. PENGELUARAN');
+            // Rumus agar laporan tetap hidup bila angka diubah di Excel
+            c.lines.forEach(l => {
+                if (l.rule && l.rule.type === 'percent') {
+                    const refs = (l.rule.of || []).map(id => A.rowOf.get(id)).filter(Boolean).map(r => `C${r}`);
+                    if (refs.length) formulas.push([B.rowOf.get(l.id), 2, `ROUND((${refs.join('+')})*${l.rule.pct}%,0)`]);
+                }
+                if (l.kind === 'closing') {
+                    const r = B.rowOf.get(l.id);
+                    const others = [...B.rowOf.entries()].filter(([id]) => id !== l.id).map(([, rr]) => rr);
+                    const sumOf = col => others.length ? others.map(rr => `${col}${rr}`).join('+') : '0';
+                    formulas.push([r, 2, `C${A.totalRow}-(${sumOf('C')})`], [r, 3, `D${A.totalRow}-(${sumOf('D')})`]);
+                }
+            });
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            formulas.forEach(([r, col, f]) => {
+                const addr = XLSX.utils.encode_cell({ r: r - 1, c: col });
+                const prev = ws[addr];
+                ws[addr] = { t: 'n', f, v: prev && typeof prev.v === 'number' ? prev.v : 0, z: col === 4 ? '0%' : '#,##0' };
+            });
+            for (let r = 1; r <= aoa.length; r++) ['C', 'D'].forEach(col => { const x = ws[col + r]; if (x && x.t === 'n' && !x.z) x.z = '#,##0'; });
+            ws['!cols'] = [{ wch: 6 }, { wch: 52 }, { wch: 16 }, { wch: 16 }, { wch: 12 }];
+            ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 4 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 4 } }];
+            let run = 0;
+            const ledger = [['TANGGAL', 'BARIS RAB', 'KETERANGAN', 'MASUK', 'KELUAR', 'SALDO', 'DICATAT OLEH']];
+            c.tx.forEach(t => {
+                const l = c.byId.get(t.lineId);
+                const isIn = l ? l.section === 'in' : true;
+                run += isIn ? Number(t.amount) : -Number(t.amount);
+                ledger.push([t.date, l ? l.title : '', t.note || '', isIn ? Number(t.amount) : null, isIn ? null : Number(t.amount), run, t.by || '']);
+            });
+            const ws2 = XLSX.utils.aoa_to_sheet(ledger);
+            ws2['!cols'] = [{ wch: 12 }, { wch: 40 }, { wch: 36 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 18 }];
+            for (let r = 2; r <= ledger.length; r++) ['D', 'E', 'F'].forEach(col => { const x = ws2[col + r]; if (x && x.t === 'n') x.z = '#,##0'; });
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, `RAB ${budgetYear}`);
+            XLSX.utils.book_append_sheet(wb, ws2, 'Buku Kas');
+            XLSX.writeFile(wb, `Laporan_RAB_${budgetYear}_GSM_Resort_Tangerang.xlsx`);
+            showToast('Laporan Excel diunduh', 'success');
+        }
+
+        // Ringkasan anggaran untuk jendela detail Program/Keuangan/Rapat (hanya pengurus)
+        function budgetForItem(type, id) {
+            if (!currentUserRole || !budgetYear || !budgetAll[budgetYear]) return null;
+            const c = budgetCalc(budgetAll[budgetYear]);
+            const ls = c.lines.filter(l => (l.links || []).some(k => k.type === type && Number(k.id) === Number(id)));
+            if (!ls.length) return null;
+            return ls.map(l => ({ title: l.title, section: l.section, plan: c.plan.get(l.id) || 0, actual: c.actual.get(l.id) || 0 }));
+        }
+
+        // ==================== PENGINGAT WHATSAPP ====================
+        // Gratis: membuka WhatsApp dengan pesan yang sudah terisi (wa.me). Pengurus tinggal
+        // memilih grup/kontak lalu menekan kirim. Pesan bisa diubah atau disalin dulu.
+        const WA_ORG = 'Seksi Sekolah Minggu GKPS Resort Tangerang';
+
+        function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+        function daysUntil(d) {
+            return Math.round((startOfDay(d) - startOfDay(new Date())) / 864e5);
+        }
+
+        function relDayText(d) {
+            const n = daysUntil(d);
+            if (n === 0) return 'hari ini';
+            if (n === 1) return 'besok';
+            if (n === 2) return 'lusa';
+            if (n > 0) return `${n} hari lagi`;
+            return `${-n} hari lalu`;
+        }
+
+        // Kegiatan bertanggal pasti yang belum lewat (yang sedang berlangsung ikut), urut tanggal
+        function upcomingEvents(limit, withinDays) {
+            if (!dataLoaded) return [];
+            const today = startOfDay(new Date());
+            const until = withinDays ? new Date(today.getFullYear(), today.getMonth(), today.getDate() + withinDays) : null;
+            const seen = new Set();
+            return buildCalendarData().dated
+                .filter(e => e.precision === 'day' && e.type !== 'notulen' && e.end >= today && (!until || e.start <= until))
+                .filter(e => {
+                    // Program & Keuangan dengan judul dan tanggal sama (mis. Pesta Sekolah Minggu) cukup sekali
+                    const k = e.title.toLowerCase().trim() + '|' + isoDay(e.start);
+                    if (seen.has(k)) return false;
+                    seen.add(k); return true;
+                })
+                .slice(0, limit || 100);
+        }
+
+        function waDateText(e) {
+            const opt = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const s = e.start.toLocaleDateString('id-ID', opt);
+            if (isoDay(e.start) === isoDay(e.end)) return s;
+            return `${s} s.d. ${e.end.toLocaleDateString('id-ID', opt)}`;
+        }
+
+        function waItemNote(e) {
+            const list = e.type === 'program' ? programsData : e.type === 'finance' ? financeData : e.type === 'meeting' ? meetingsData : [];
+            const it = list.find(x => x.id === Number(e.id));
+            if (!it) return '';
+            const parts = [];
+            if (e.type === 'program' && it.method) parts.push(it.method);
+            const txt = (e.type === 'program' ? it.date : it.execution) || '';
+            // baris pelaksanaan selain tanggal (mis. "Pengkotbah di Kebaktian Umum: …")
+            String(txt).split('\n').slice(1).map(x => x.trim()).filter(Boolean).forEach(x => parts.push(x));
+            return parts.join(' · ').slice(0, 220);
+        }
+
+        function appLink() {
+            return location.origin && location.origin !== 'null' ? location.origin + location.pathname : '';
+        }
+
+        function buildWaMessage(e) {
+            const lines = [`*Pengingat Kegiatan ${WA_ORG}*`, '', `📌 *${e.title}*`, `🗓️ ${waDateText(e)} (${relDayText(e.start)})`];
+            if (e.location) lines.push(`📍 ${e.location}`);
+            const note = waItemNote(e);
+            if (note) lines.push(`📝 ${note}`);
+            lines.push('', 'Mohon kehadiran dan dukungan doanya. Tuhan memberkati 🙏', `— Pengurus ${WA_ORG}`);
+            const link = appLink();
+            if (link) lines.push(link);
+            return lines.join('\n');
+        }
+
+        function buildWaDigest(days) {
+            const evs = upcomingEvents(30, days);
+            const lines = [`*Agenda ${days} Hari ke Depan*`, `_${WA_ORG}_`, ''];
+            if (!evs.length) lines.push('Belum ada kegiatan bertanggal dalam periode ini.');
+            evs.forEach((e, i) => {
+                const when = e.start.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' }) + (isoDay(e.start) !== isoDay(e.end) ? '–' + e.end.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '');
+                lines.push(`${i + 1}. *${when}* — ${e.title}${e.location ? ' (' + e.location + ')' : ''}`);
+            });
+            const rec = buildCalendarData().recurring.filter(r => r.type === 'program');
+            if (rec.length) {
+                lines.push('', '*Kegiatan rutin:*');
+                rec.slice(0, 6).forEach(r => lines.push(`• ${r.title} — ${r.rule}`));
+            }
+            lines.push('', 'Tuhan memberkati 🙏', `— Pengurus ${WA_ORG}`);
+            const link = appLink();
+            if (link) lines.push(link);
+            return lines.join('\n');
+        }
+
+        function findCalEvent(type, id, startIso) {
+            return buildCalendarData().dated.find(e => e.type === type && Number(e.id) === Number(id) && (!startIso || isoDay(e.start) === startIso));
+        }
+
+        function openWaReminder(type, id, startIso) {
+            const e = findCalEvent(type, id, startIso);
+            if (!e) { showToast('Kegiatan tidak ditemukan.', 'error'); return; }
+            showWaModal(`Pengingat: ${e.title}`, buildWaMessage(e));
+        }
+
+        function openWaDigest(days) {
+            showWaModal(`Agenda ${days} hari ke depan`, buildWaDigest(days));
+        }
+
+        function showWaModal(title, text) {
+            document.getElementById('waModalTitle').textContent = title;
+            document.getElementById('waMessage').value = text;
+            document.getElementById('waModal').style.display = 'flex';
+        }
+
+        function closeWaModal() { document.getElementById('waModal').style.display = 'none'; }
+
+        function waShareUrl(text) {
+            return 'https://wa.me/?text=' + encodeURIComponent(text);
+        }
+
+        function sendWaMessage() {
+            const text = document.getElementById('waMessage').value.trim();
+            if (!text) { showToast('Pesan masih kosong.', 'error'); return; }
+            window.open(waShareUrl(text), '_blank', 'noopener');
+            closeWaModal();
+        }
+
+        function copyWaMessage() {
+            const box = document.getElementById('waMessage');
+            const text = box.value;
+            const done = () => showToast('Pesan disalin. Tempel di grup WhatsApp.', 'success');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => { box.select(); document.execCommand('copy'); done(); });
+            } else { box.select(); document.execCommand('copy'); done(); }
+        }
+
+        function waBtnHtml(e, small) {
+            return `<button type="button" class="wa-btn${small ? ' small' : ''}" onclick="event.stopPropagation(); openWaReminder('${e.type}', ${Number(e.id)}, '${isoDay(e.start)}')" title="Kirim pengingat lewat WhatsApp"><i class="fab fa-whatsapp"></i> ${small ? 'WhatsApp' : 'Kirim ke WhatsApp'}</button>`;
+        }
+
+        function renderUpcoming() {
+            const box = document.getElementById('upcomingList');
+            if (!box) return;
+            if (!dataLoaded) { box.innerHTML = '<div class="upcoming-empty">Memuat…</div>'; return; }
+            const evs = upcomingEvents(5);
+            if (!evs.length) {
+                box.innerHTML = '<div class="upcoming-empty">Belum ada kegiatan bertanggal yang akan datang. Lihat <a href="#" onclick="showView(\'calendar\'); return false;">Kalender</a> untuk kegiatan rutin.</div>';
+                return;
+            }
+            box.innerHTML = evs.map(e => {
+                const n = daysUntil(e.start);
+                const soon = n <= 3;
+                const label = CAL_TYPES[e.type].label + (e.type === 'program' && e.cat ? ' ' + e.cat : '');
+                return `<div class="upcoming-item${soon ? ' soon' : ''}" style="--ev: ${e.color}">
+                    <div class="upcoming-date"><span class="d">${e.start.getDate()}</span><span class="m">${MONTH_NAMES[e.start.getMonth()].slice(0, 3)} ${e.start.getFullYear()}</span></div>
+                    <div class="upcoming-main">
+                        <button type="button" class="upcoming-title" onclick="openCalendarItem('${e.type}', ${Number(e.id)})">${escapeHtml(e.title)}</button>
+                        <div class="upcoming-meta"><span class="cal-type">${escapeHtml(label)}</span><strong>${escapeHtml(relDayText(e.start))}</strong>${e.location ? ` · <i class="fas fa-map-marker-alt"></i> ${escapeHtml(e.location)}` : ''}</div>
+                    </div>
+                    <div class="upcoming-actions">${waBtnHtml(e, true)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        // ==================== KALENDER ====================
+        // Tanggal dibaca dari teks yang sudah ada (mis. "23 Mei 2027", "08 – 09 Oktober 2027",
+        // "Maret – April 2027"). Bila perlu, Admin/Editor bisa menetapkan tanggal pasti per kegiatan
+        // (disimpan di calStart/calEnd item itu) tanpa mengubah teks aslinya.
+        const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const MON_PATTERN = '(januari|februari|pebruari|maret|april|mei|juni|juli|agustus|september|oktober|november|nopember|desember|jan|feb|mar|apr|jun|jul|agu|agt|ags|sep|sept|okt|nov|des)\\.?';
+        const DAY_NAMES = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        const CAL_TYPES = {
+            program: { label: 'Program', color: null },
+            finance: { label: 'Keuangan', color: '#7C3AED' },
+            meeting: { label: 'Rapat', color: '#0E7490' },
+            notulen: { label: 'Notulen', color: '#64748b' }
+        };
+        let calYear = new Date().getFullYear();
+        let calMonth = new Date().getMonth();
+        let calInitialized = false;
+        const calFilter = { program: true, finance: true, meeting: true, notulen: true };
+
+        function monthIndex(word) {
+            const w = String(word || '').toLowerCase().replace('.', '');
+            if (w === 'pebruari') return 1;
+            if (w === 'nopember') return 10;
+            if (w === 'agt' || w === 'ags') return 7;
+            const i = MONTH_NAMES.findIndex(m => m.toLowerCase().startsWith(w.slice(0, 3)));
+            return i;
+        }
+
+        function validDate(y, m, d) {
+            const dt = new Date(y, m, d);
+            return dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d ? dt : null;
+        }
+
+        function isoDay(dt) {
+            return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        }
+
+        function parseIsoDay(str) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+            return m ? validDate(+m[1], +m[2] - 1, +m[3]) : null;
+        }
+
+        // Baca tanggal dari teks bebas. Hasil: { events: [{start, end, precision}], recurring: 'teks' | null }
+        function parseSchedule(text, fallbackYear) {
+            const result = { events: [], recurring: null };
+            let t = String(text || '');
+            if (!t.trim()) return result;
+            const fy = Number(fallbackYear) || new Date().getFullYear();
+            const anyDate = new RegExp('\\d{1,2}\\s+' + MON_PATTERN + '|\\d{4}-\\d{2}-\\d{2}', 'i');
+            // Tanggal di dalam kurung hanya keterangan bila di luar kurung sudah ada tanggal
+            const outside = t.replace(/\([^)]*\)/g, ' ');
+            if (anyDate.test(outside)) t = outside;
+            const yearAfter = idx => { const m = /\b(20\d{2})\b/.exec(t.slice(idx)); return m ? +m[1] : fy; };
+            const blank = (m) => { t = t.slice(0, m.index) + ' '.repeat(m[0].length) + t.slice(m.index + m[0].length); };
+            const push = (s, e, precision) => { if (s && e && e >= s && (e - s) / 864e5 <= 120) result.events.push({ start: s, end: e, precision }); };
+            let m;
+            // 1. 28 Februari – 2 Maret 2027
+            const crossRe = new RegExp('(\\d{1,2})\\s+' + MON_PATTERN + '\\s*(?:[–—-]|s\\.?\\s?d\\.?|sampai|hingga)\\s*(\\d{1,2})\\s+' + MON_PATTERN + '(?:\\s+(\\d{4}))?', 'i');
+            while ((m = crossRe.exec(t))) {
+                const y = m[5] ? +m[5] : yearAfter(m.index);
+                const m1 = monthIndex(m[2]), m2 = monthIndex(m[4]);
+                push(validDate(m1 > m2 ? y - 1 : y, m1, +m[1]), validDate(y, m2, +m[3]), 'day');
+                blank(m);
+            }
+            // 2a. 5, 12 dan 19 Juni 2027 (beberapa tanggal dalam satu bulan)
+            const listRe = new RegExp('((?:\\d{1,2}\\s*(?:,|dan|&)\\s*)+\\d{1,2})\\s+' + MON_PATTERN + '(?:\\s+(\\d{4}))?', 'i');
+            while ((m = listRe.exec(t))) {
+                const y = m[3] ? +m[3] : yearAfter(m.index);
+                const mo = monthIndex(m[2]);
+                m[1].match(/\d{1,2}/g).forEach(dd => { const d = validDate(y, mo, +dd); push(d, d, 'day'); });
+                blank(m);
+            }
+            // 2b. 08 – 09 Oktober 2027
+            const rangeRe = new RegExp('(\\d{1,2})\\s*(?:[–—-]|s\\.?\\s?d\\.?|sampai|hingga)\\s*(\\d{1,2})\\s+' + MON_PATTERN + '(?:\\s+(\\d{4}))?', 'i');
+            while ((m = rangeRe.exec(t))) {
+                const y = m[4] ? +m[4] : yearAfter(m.index);
+                push(validDate(y, monthIndex(m[3]), +m[1]), validDate(y, monthIndex(m[3]), +m[2]), 'day');
+                blank(m);
+            }
+            // 3. 23 Mei 2027 / 9 Mei (tahun diambil dari tahun berikutnya di teks)
+            const dayRe = new RegExp('(\\d{1,2})\\s+' + MON_PATTERN + '(?:\\s+(\\d{4}))?', 'i');
+            while ((m = dayRe.exec(t))) {
+                const y = m[3] ? +m[3] : yearAfter(m.index);
+                const d = validDate(y, monthIndex(m[2]), +m[1]);
+                push(d, d, 'day');
+                blank(m);
+            }
+            // 4. 2027-01-31
+            const isoRe = /(\d{4})-(\d{2})-(\d{2})/;
+            while ((m = isoRe.exec(t))) { const d = validDate(+m[1], +m[2] - 1, +m[3]); push(d, d, 'day'); blank(m); }
+            // 5. Tanpa tanggal: bulan saja → perkiraan sepanjang bulan
+            if (!result.events.length) {
+                const monRange = new RegExp('\\b' + MON_PATTERN + '\\s*(?:[–—-]|s\\.?\\s?d\\.?|sampai|hingga)\\s*' + MON_PATTERN + '(?:\\s+(\\d{4}))?', 'i');
+                while ((m = monRange.exec(t))) {
+                    const y = m[3] ? +m[3] : yearAfter(m.index);
+                    const a = monthIndex(m[1]), b = monthIndex(m[2]);
+                    if (a >= 0 && b >= a) push(new Date(y, a, 1), new Date(y, b + 1, 0), 'month');
+                    blank(m);
+                }
+                const monOnly = new RegExp('\\b' + MON_PATTERN + '(?:\\s+(\\d{4}))?\\b', 'i');
+                while ((m = monOnly.exec(t))) {
+                    const word = m[1].toLowerCase();
+                    // "mar", "jun" dsb. hanya dihitung bila ditulis lengkap, agar kata biasa tidak terbaca sebagai bulan
+                    if (word.length >= 4 || word === 'mei') {
+                        const y = m[2] ? +m[2] : yearAfter(m.index);
+                        const a = monthIndex(word);
+                        if (a >= 0) push(new Date(y, a, 1), new Date(y, a + 1, 0), 'month');
+                    }
+                    blank(m);
+                }
+            }
+            // Kegiatan rutin
+            const src = String(text);
+            if (/setiap\s+(hari\s+)?minggu|tiap\s+minggu|minggu\s+(pertama|kedua|ketiga|keempat|terakhir|ke-?\s*\d)|\d\s*x\s*1\s*(minggu|bulan)|setiap\s+bulan|tiap\s+bulan/i.test(src)) {
+                result.recurring = src.split('\n')[0].trim().slice(0, 140);
+            }
+            // urutkan & buang duplikat
+            const seen = new Set();
+            result.events = result.events.sort((a, b) => a.start - b.start).filter(e => {
+                const k = isoDay(e.start) + isoDay(e.end) + e.precision;
+                if (seen.has(k)) return false;
+                seen.add(k); return true;
+            });
+            return result;
+        }
+
+        function calendarSources() {
+            const out = [];
+            programsData.forEach(p => out.push({ type: 'program', item: p, text: p.date, color: `var(--cat-${p.category || 'A'})` }));
+            financeData.forEach(f => out.push({ type: 'finance', item: f, text: f.execution, color: CAL_TYPES.finance.color }));
+            meetingsData.forEach(m => out.push({ type: 'meeting', item: m, text: m.execution, color: CAL_TYPES.meeting.color }));
+            notulenData.filter(n => n.status === 'published' || isAdmin).forEach(n => out.push({ type: 'notulen', item: n, text: n.date, color: CAL_TYPES.notulen.color }));
+            return out;
+        }
+
+        // Semua kegiatan untuk kalender: { dated: [...], recurring: [...], undated: [...] }
+        function buildCalendarData() {
+            const year = getDisplayYear() || new Date().getFullYear();
+            const dated = [], recurring = [], undated = [];
+            calendarSources().forEach(src => {
+                const it = src.item;
+                const base = { type: src.type, id: it.id, title: it.title || it.fileName || '(tanpa judul)', color: src.color, location: it.location || '', text: src.text || '', manual: false, cat: it.category || '' };
+                const ms = parseIsoDay(it.calStart);
+                if (ms) {
+                    const me = parseIsoDay(it.calEnd);
+                    dated.push({ ...base, start: ms, end: me && me >= ms ? me : ms, precision: 'day', manual: true });
+                    return;
+                }
+                const parsed = parseSchedule(src.text, year);
+                parsed.events.forEach((e, i) => dated.push({ ...base, start: e.start, end: e.end, precision: e.precision, part: parsed.events.length > 1 ? i + 1 : 0, partsTotal: parsed.events.length }));
+                if (parsed.recurring) recurring.push({ ...base, rule: parsed.recurring });
+                if (!parsed.events.length && !parsed.recurring) undated.push(base);
+            });
+            dated.sort((a, b) => a.start - b.start || a.end - b.end || a.title.localeCompare(b.title));
+            return { dated, recurring, undated };
+        }
+
+        function calendarInitMonth() {
+            calInitialized = true;
+            const now = new Date();
+            const { dated } = buildCalendarData();
+            const inMonth = (e, y, m) => e.start <= new Date(y, m + 1, 0) && e.end >= new Date(y, m, 1);
+            if (!dated.length || dated.some(e => inMonth(e, now.getFullYear(), now.getMonth()))) {
+                calYear = now.getFullYear(); calMonth = now.getMonth(); return;
+            }
+            // Bulan ini kosong → buka bulan kegiatan terdekat berikutnya (mis. Januari 2027)
+            const next = dated.find(e => e.end >= new Date(now.getFullYear(), now.getMonth(), 1)) || dated[dated.length - 1];
+            calYear = next.start.getFullYear(); calMonth = next.start.getMonth();
+        }
+
+        function calendarShift(delta) {
+            calMonth += delta;
+            while (calMonth < 0) { calMonth += 12; calYear--; }
+            while (calMonth > 11) { calMonth -= 12; calYear++; }
+            renderCalendar();
+        }
+
+        function calendarToday() {
+            const now = new Date();
+            calYear = now.getFullYear(); calMonth = now.getMonth();
+            renderCalendar();
+        }
+
+        function toggleCalFilter(type) {
+            calFilter[type] = !calFilter[type];
+            renderCalendar();
+        }
+
+        function formatCalRange(e) {
+            const opt = { day: 'numeric', month: 'short' };
+            if (e.precision === 'month') {
+                const a = MONTH_NAMES[e.start.getMonth()], b = MONTH_NAMES[e.end.getMonth()];
+                return a === b ? `Sepanjang ${a}` : `${a} – ${b}`;
+            }
+            const s = e.start.toLocaleDateString('id-ID', opt);
+            if (isoDay(e.start) === isoDay(e.end)) return s;
+            return `${s} – ${e.end.toLocaleDateString('id-ID', opt)}`;
+        }
+
+        function googleCalendarUrl(e) {
+            const f = d => isoDay(d).replace(/-/g, '');
+            const endPlus = new Date(e.end.getFullYear(), e.end.getMonth(), e.end.getDate() + 1);
+            const params = new URLSearchParams({ action: 'TEMPLATE', text: e.title, dates: `${f(e.start)}/${f(endPlus)}`, details: `${CAL_TYPES[e.type].label} GSM Resort GKPS Tangerang${e.text ? '\n' + e.text : ''}` });
+            if (e.location) params.set('location', e.location);
+            return 'https://calendar.google.com/calendar/render?' + params.toString();
+        }
+
+        function calOpenAttr(e) {
+            return `onclick="openCalendarItem('${e.type}', ${Number(e.id)})"`;
+        }
+
+        function calItemHtml(e, opts = {}) {
+            const label = CAL_TYPES[e.type].label + (e.type === 'program' && e.cat ? ' ' + e.cat : '');
+            const when = opts.rule ? `<div class="when">Rutin<small>${escapeHtml(e.rule)}</small></div>`
+                : opts.undated ? `<div class="when">Belum pasti<small>${escapeHtml((e.text || '–').split('\n')[0].slice(0, 60) || '–')}</small></div>`
+                : `<div class="when">${escapeHtml(formatCalRange(e))}<small>${e.start.toLocaleDateString('id-ID', { weekday: 'long' })}${e.precision === 'month' ? ' · perkiraan' : ''}${e.manual ? ' · diatur pengurus' : ''}</small></div>`;
+            const meta = [e.location ? `<i class="fas fa-map-marker-alt"></i> ${escapeHtml(e.location)}` : '', e.part ? `jadwal ${e.part} dari ${e.partsTotal}` : ''].filter(Boolean).join(' · ');
+            const gcal = !opts.rule && !opts.undated && e.precision === 'day' && e.type !== 'notulen'
+                ? `<a href="${googleCalendarUrl(e)}" target="_blank" rel="noopener" title="Tambahkan ke Google Calendar"><i class="fab fa-google"></i> Simpan ke kalender</a>` : '';
+            const waBtn = !opts.rule && !opts.undated && e.precision === 'day' && e.type !== 'notulen' && e.end >= startOfDay(new Date()) ? waBtnHtml(e, true) : '';
+            const setBtn = e.type !== 'notulen' ? `<button type="button" class="cal-set" onclick="openCalDateModal('${e.type}', ${Number(e.id)})"><i class="fas fa-calendar-check"></i> Atur tanggal</button>` : '';
+            return `<div class="cal-item" style="--ev: ${e.color}">
+                ${when}
+                <div class="what"><span class="cal-type">${escapeHtml(label)}</span><button type="button" class="title" ${calOpenAttr(e)}>${escapeHtml(e.title)}</button>${meta ? `<div class="meta">${meta}</div>` : ''}</div>
+                <div class="cal-actions">${waBtn}${gcal}${setBtn}</div>
+            </div>`;
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calGrid');
+            if (!grid) return;
+            if (!dataLoaded) { grid.innerHTML = '<div class="cal-empty" style="grid-column: 1 / -1; background: white; padding: 20px;">Memuat data…</div>'; return; }
+            const all = buildCalendarData();
+            const show = e => calFilter[e.type];
+            const monthStart = new Date(calYear, calMonth, 1), monthEnd = new Date(calYear, calMonth + 1, 0);
+            const monthName = `${MONTH_NAMES[calMonth]} ${calYear}`;
+            document.getElementById('calTitle').textContent = monthName;
+
+            // Filter
+            const counts = {};
+            all.dated.forEach(e => { counts[e.type] = (counts[e.type] || 0) + 1; });
+            document.getElementById('calFilters').innerHTML = Object.keys(CAL_TYPES).map(k =>
+                `<button type="button" class="cal-chip" aria-pressed="${calFilter[k]}" onclick="toggleCalFilter('${k}')" title="${k === 'program' ? 'Warna mengikuti kategori program' : 'Kotak bergaris tepi'}"><span class="dot ${k === 'program' ? 'multi' : 'ring'}" style="--dc: ${CAL_TYPES[k].color || ''}"></span>${CAL_TYPES[k].label}</button>`).join('');
+
+            const inMonth = all.dated.filter(e => show(e) && e.start <= monthEnd && e.end >= monthStart);
+            const dayEvents = inMonth.filter(e => e.precision === 'day');
+            const monthEvents = inMonth.filter(e => e.precision === 'month');
+
+            // Perkiraan sebulan penuh
+            document.getElementById('calMonthStrip').innerHTML = monthEvents.map(e =>
+                `<button type="button" class="cal-approx" style="--ev: ${e.color}" ${calOpenAttr(e)} title="Tanggal pasti belum ditentukan">${escapeHtml(formatCalRange(e))} (perkiraan): <strong>${escapeHtml(e.title)}</strong></button>`).join('');
+
+            // Kisi tanggal, mulai hari Minggu
+            const first = new Date(calYear, calMonth, 1 - monthStart.getDay());
+            const todayKey = isoDay(new Date());
+            let html = DAY_NAMES.map((d, i) => `<div class="cal-head${i === 0 ? ' sun' : ''}" role="columnheader">${d}</div>`).join('');
+            const weeks = Math.ceil((monthStart.getDay() + monthEnd.getDate()) / 7);
+            for (let i = 0; i < weeks * 7; i++) {
+                const day = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
+                const key = isoDay(day);
+                const evs = dayEvents.filter(e => e.start <= day && e.end >= day);
+                const other = day.getMonth() !== calMonth;
+                const max = 3;
+                const pills = evs.slice(0, max).map(e => {
+                    const cont = isoDay(e.start) !== key;
+                    return `<button type="button" class="cal-ev${cont ? ' cont' : ''}${e.type !== 'program' ? ' outline' : ''}" style="--ev: ${e.color}" ${calOpenAttr(e)} title="${escapeHtml(e.title)}">${escapeHtml(e.title)}</button>`;
+                }).join('');
+                const more = evs.length > max ? `<button type="button" class="cal-more-count" onclick="document.getElementById('calAgenda').scrollIntoView({behavior: 'smooth'})">+${evs.length - max} lagi</button>` : '';
+                html += `<div class="cal-cell${other ? ' other' : ''}${key === todayKey ? ' today' : ''}${day.getDay() === 0 ? ' sun' : ''}" role="gridcell" aria-label="${day.getDate()} ${MONTH_NAMES[day.getMonth()]}${evs.length ? ', ' + evs.length + ' kegiatan' : ''}"><span class="cal-day">${day.getDate()}</span>${pills}${more}</div>`;
+            }
+            grid.innerHTML = html;
+
+            // Agenda bulan ini
+            document.getElementById('calAgendaTitle').textContent = `Agenda ${monthName}`;
+            document.getElementById('calAgenda').innerHTML = inMonth.length
+                ? inMonth.map(e => calItemHtml(e)).join('')
+                : `<div class="cal-empty">Tidak ada kegiatan bertanggal di ${escapeHtml(monthName)}${Object.values(calFilter).some(v => !v) ? ' (dengan saringan saat ini)' : ''}.</div>`;
+
+            const rec = all.recurring.filter(show);
+            document.getElementById('calRecurringTitle').textContent = `Kegiatan rutin (${rec.length})`;
+            document.getElementById('calRecurring').innerHTML = rec.length ? rec.map(e => calItemHtml(e, { rule: true })).join('') : '<div class="cal-empty">Tidak ada.</div>';
+            document.getElementById('calRecurringBox').style.display = rec.length ? '' : 'none';
+
+            const und = all.undated.filter(show);
+            document.getElementById('calUndatedTitle').textContent = `Belum ada tanggal pasti (${und.length})`;
+            document.getElementById('calUndated').innerHTML = und.length ? und.map(e => calItemHtml(e, { undated: true })).join('') : '<div class="cal-empty">Semua kegiatan sudah bertanggal.</div>';
+            document.getElementById('calUndatedBox').style.display = und.length ? '' : 'none';
+        }
+
+        function openCalendarItem(type, id) {
+            if (type === 'notulen') { openNotulenFromSearch(id); return; }
+            openViewModal(id, type);
+        }
+
+        function calList(type) {
+            return type === 'program' ? programsData : type === 'finance' ? financeData : type === 'meeting' ? meetingsData : [];
+        }
+
+        function openCalDateModal(type, id) {
+            if (!isAdmin) { showToast('Hanya Admin/Editor yang dapat mengatur tanggal.', 'error'); return; }
+            const item = calList(type).find(x => x.id === Number(id));
+            if (!item) return;
+            document.getElementById('calDateType').value = type;
+            document.getElementById('calDateId').value = item.id;
+            document.getElementById('calDateItemTitle').textContent = item.title || '';
+            const txt = type === 'program' ? item.date : item.execution;
+            document.getElementById('calDateItemText').textContent = txt ? 'Teks tanggal saat ini: ' + txt : 'Belum ada teks tanggal.';
+            let start = item.calStart || '', end = item.calEnd || '';
+            if (!start) {
+                const p = parseSchedule(txt, getDisplayYear()).events.find(e => e.precision === 'day');
+                if (p) { start = isoDay(p.start); end = isoDay(p.end) !== start ? isoDay(p.end) : ''; }
+            }
+            document.getElementById('calDateStart').value = start;
+            document.getElementById('calDateEnd').value = end;
+            document.getElementById('calDateClearBtn').style.display = item.calStart ? '' : 'none';
+            document.getElementById('calDateModal').style.display = 'flex';
+        }
+
+        function closeCalDateModal() {
+            document.getElementById('calDateModal').style.display = 'none';
+        }
+
+        function saveCalDate(e) {
+            if (e) e.preventDefault();
+            if (!isAdmin) return;
+            const type = document.getElementById('calDateType').value;
+            const item = calList(type).find(x => x.id === Number(document.getElementById('calDateId').value));
+            if (!item) return;
+            const s = document.getElementById('calDateStart').value, en = document.getElementById('calDateEnd').value;
+            if (!parseIsoDay(s)) { showToast('Pilih tanggal mulai.', 'error'); return; }
+            if (en && en < s) { showToast('Tanggal selesai tidak boleh sebelum tanggal mulai.', 'error'); return; }
+            const before = { calStart: item.calStart, calEnd: item.calEnd };
+            item.calStart = s;
+            if (en && en !== s) item.calEnd = en; else delete item.calEnd;
+            item.updatedAt = new Date().toISOString();
+            if (!saveData()) { Object.assign(item, before); return; }
+            const d = parseIsoDay(s);
+            calYear = d.getFullYear(); calMonth = d.getMonth();
+            closeCalDateModal();
+            renderCalendar();
+            showToast('Tanggal kalender disimpan', 'success');
+        }
+
+        function clearCalDate() {
+            if (!isAdmin) return;
+            const type = document.getElementById('calDateType').value;
+            const item = calList(type).find(x => x.id === Number(document.getElementById('calDateId').value));
+            if (!item) return;
+            delete item.calStart; delete item.calEnd;
+            item.updatedAt = new Date().toISOString();
+            if (!saveData()) return;
+            closeCalDateModal();
+            renderCalendar();
+            showToast('Kembali memakai tanggal dari teks', 'success');
         }
 
         // ==================== LOGIN FUNCTIONS ====================
